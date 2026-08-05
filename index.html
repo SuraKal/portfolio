@@ -1,114 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Surafel Kaleab — Full Stack Developer</title>
-<!-- SEO -->
-<meta name="description" content="Surafel Kaleab is a full stack developer specializing in creating modern web applications." />
-
-<!-- Open Graph -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Surafel Kaleab — Full Stack Developer" />
-<meta property="og:description" content="Surafel Kaleab is a full stack developer specializing in creating modern web applications." />
-<meta property="og:url" content="https://surafel-portfolio-pi.vercel.app/" />
-<meta property="og:image" content="https://surafel-portfolio-pi.vercel.app/assets/images/sk_logo_dark.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Surafel Kaleab — Full Stack Developer" />
-<meta name="twitter:description" content="Surafel Kaleab is a full stack developer specializing in creating modern web applications." />
-<meta name="twitter:image" content="https://surafel-portfolio-pi.vercel.app/assets/images/sk_logo_dark.png" />
-
-    <!-- Add favicon -->
-    <link rel="icon" type="image/x-icon" href="assets/images/favicon/favicon.ico" />
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surafel Kaleab - Full Stack Developer</title>
+<meta name="description" content="Surafel Kaleab is a full stack developer specializing in modern web applications, internal systems, and CMS platforms.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Surafel Kaleab - Full Stack Developer">
+<meta property="og:description" content="Portfolio of Surafel Kaleab featuring client sites, internal systems, and CMS projects.">
+<meta property="og:url" content="https://surafel-portfolio-pi.vercel.app/">
+<meta property="og:image" content="https://surafel-portfolio-pi.vercel.app/assets/images/sk_logo_dark.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Surafel Kaleab - Full Stack Developer">
+<meta name="twitter:description" content="Portfolio of Surafel Kaleab featuring client sites, internal systems, and CMS projects.">
+<meta name="twitter:image" content="https://surafel-portfolio-pi.vercel.app/assets/images/sk_logo_dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['Syne', 'sans-serif'],
-        mono: ['DM Mono', 'monospace'],
+        display: ["Syne", "sans-serif"],
+        mono: ["DM Mono", "monospace"],
       },
       colors: {
-        ink: '#0d0d0d',
-        paper: '#f5f2eb',
-        accent: '#c8f04c',
-        muted: '#6b6b6b',
-        border: '#e0ddd6',
-      },
-      animation: {
-        'fade-up': 'fadeUp 0.7s ease forwards',
-        'fade-in': 'fadeIn 0.6s ease forwards',
-        'slide-in': 'slideIn 0.8s cubic-bezier(0.16,1,0.3,1) forwards',
+        ink: "#0d0d0d",
+        paper: "#f5f2eb",
+        accent: "#c8f04c",
+        muted: "#6b6b6b",
+        border: "#e0ddd6",
       },
       keyframes: {
-        fadeUp: { '0%': { opacity: 0, transform: 'translateY(24px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
-        fadeIn: { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
-        slideIn: { '0%': { opacity: 0, transform: 'translateX(-32px)' }, '100%': { opacity: 1, transform: 'translateX(0)' } },
-      }
-    }
-  }
-}
+        fadeUp: {
+          "0%": { opacity: "0", transform: "translateY(24px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        fadeIn: {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+      },
+      animation: {
+        "fade-up": "fadeUp 0.7s ease forwards",
+        "fade-in": "fadeIn 0.6s ease forwards",
+      },
+    },
+  },
+};
 </script>
 <style>
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { background: #f5f2eb; color: #0d0d0d; font-family: 'Syne', sans-serif; cursor: none; }
+  body {
+    margin: 0;
+    background: #f5f2eb;
+    color: #0d0d0d;
+    font-family: "Syne", sans-serif;
+    cursor: none;
+  }
 
-  /* custom cursor */
-  .cursor { position: fixed; width: 10px; height: 10px; background: #c8f04c; border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform 0.1s; mix-blend-mode: multiply; }
-  .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1.5px solid #0d0d0d; border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all 0.18s cubic-bezier(0.16,1,0.3,1); }
-
-  /* noise overlay */
   body::before {
-    content: '';
-    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.45;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    opacity: 0.5;
+  }
+
+  .cursor {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: #c8f04c;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: multiply;
+  }
+
+  .cursor-ring {
+    position: fixed;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid #0d0d0d;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .section-label {
-    font-family: 'DM Mono', monospace;
+    font-family: "DM Mono", monospace;
     font-size: 10px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: #6b6b6b;
   }
 
-  /* Marquee */
-  .marquee-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
-  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .nav-link {
+    position: relative;
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
 
-  /* Skill pill hover */
-  .skill-pill { transition: all 0.2s; }
-  .skill-pill:hover { background: #c8f04c; color: #0d0d0d; transform: translateY(-2px); }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #c8f04c;
+    transition: width 0.3s;
+  }
 
-  /* Project card */
-  .proj-card { transition: all 0.3s cubic-bezier(0.16,1,0.3,1); border: 1px solid #e0ddd6; }
-  .proj-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(0,0,0,0.09); border-color: #c8f04c; }
-  .proj-card:hover .proj-arrow { transform: translate(3px,-3px); }
-  .proj-arrow { transition: transform 0.25s; }
-
-  /* Timeline dot */
-  .timeline-dot { width: 8px; height: 8px; background: #c8f04c; border-radius: 50%; border: 2px solid #0d0d0d; flex-shrink: 0; margin-top: 6px; }
-
-  /* Nav link */
-  .nav-link { position: relative; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
-  .nav-link::after { content:''; position:absolute; bottom:-2px; left:0; width:0; height:1px; background:#c8f04c; transition: width 0.3s; }
   .nav-link:hover::after { width: 100%; }
-
-  /* Stagger animations */
-  [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
-  [data-reveal].visible { opacity: 1; transform: translateY(0); }
 
   .hero-name {
     font-size: clamp(52px, 10vw, 120px);
@@ -117,37 +132,131 @@ tailwind.config = {
     letter-spacing: -0.03em;
   }
 
-  /* Big decorative number */
-  .big-num { font-size: clamp(80px, 15vw, 160px); font-weight: 800; color: transparent; -webkit-text-stroke: 1px #e0ddd6; line-height: 1; pointer-events: none; }
+  .big-num {
+    font-size: clamp(80px, 15vw, 160px);
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 1px #e0ddd6;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .marquee {
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .skill-pill {
+    transition: all 0.2s;
+  }
+
+  .skill-pill:hover {
+    background: #c8f04c;
+    color: #0d0d0d;
+    transform: translateY(-2px);
+  }
+
+  .proj-card {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(224, 221, 214, 0.18);
+  }
+
+  .proj-card > .relative {
+    padding: 16px;
+  }
+
+  .proj-card > .relative > img {
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    object-fit: contain;
+    object-position: center;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .proj-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.09);
+    border-color: #c8f04c;
+  }
+
+  .proj-card:hover .proj-arrow { transform: translate(3px, -3px); }
+  .proj-arrow { transition: transform 0.25s; }
+
+  .project-tab {
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(245, 242, 235, 0.7);
+  }
+
+  .project-tab:hover {
+    border-color: rgba(200, 240, 76, 0.4);
+    color: #f5f2eb;
+  }
+
+  .project-tab.is-active {
+    background: #c8f04c;
+    border-color: #c8f04c;
+    color: #0d0d0d;
+  }
+
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  [data-reveal].visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .project-hidden {
+    display: none !important;
+  }
+
+  @keyframes scrollLine {
+    0% { transform: translateY(-100%); opacity: 1; }
+    100% { transform: translateY(200%); opacity: 0; }
+  }
+
+  @media (max-width: 767px) {
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
 </style>
 </head>
 <body>
 
-<!-- Custom Cursor -->
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
-<!-- NAV -->
 <nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-5 bg-paper/80 backdrop-blur-md border-b border-border">
   <a href="#hero" class="font-display font-800 text-sm tracking-widest uppercase">SK<span class="text-accent">.</span></a>
   <div class="hidden md:flex items-center gap-8">
-    <a href="#about" class="nav-link text-ink hover:text-ink">About</a>
-    <a href="#experience" class="nav-link text-ink hover:text-ink">Experience</a>
-    <a href="#projects" class="nav-link text-ink hover:text-ink">Projects</a>
-    <a href="#contact" class="nav-link text-ink hover:text-ink">Contact</a>
-    <!-- <a href="https://github.com/SuraKal" target="_blank" class="nav-link text-ink hover:text-ink">GitHub ↗</a> -->
+    <a href="#about" class="nav-link text-ink">About</a>
+    <a href="#experience" class="nav-link text-ink">Experience</a>
+    <a href="#projects" class="nav-link text-ink">Projects</a>
+    <a href="#contact" class="nav-link text-ink">Contact</a>
   </div>
   <a href="mailto:surafelkaleab68@gmail.com" class="hidden md:flex items-center gap-2 bg-ink text-paper px-4 py-2 text-xs font-mono tracking-widest uppercase hover:bg-accent hover:text-ink transition-all duration-300">
-    Let's Talk →
+    Let&apos;s Talk
   </a>
 </nav>
 
-<!-- HERO -->
 <section id="hero" class="relative min-h-screen flex flex-col justify-end px-8 md:px-16 pb-20 pt-32 overflow-hidden">
-  <!-- Background grid -->
   <div class="absolute inset-0 opacity-[0.04]" style="background-image: linear-gradient(#0d0d0d 1px, transparent 1px), linear-gradient(90deg, #0d0d0d 1px, transparent 1px); background-size: 60px 60px;"></div>
-
-  <!-- Floating accent circle -->
   <div class="absolute top-32 right-16 w-64 h-64 rounded-full bg-accent opacity-20 blur-3xl"></div>
   <div class="absolute bottom-40 left-1/3 w-40 h-40 rounded-full bg-accent opacity-10 blur-2xl"></div>
 
@@ -164,104 +273,137 @@ tailwind.config = {
 
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
       <p class="max-w-md text-muted font-mono text-sm leading-relaxed animate-fade-up" style="animation-delay:0.15s; opacity:0; animation-fill-mode:forwards;">
-        Building elegant, high-performance web applications from front to back. Based in Addis Ababa, Ethiopia — working with Laravel, Vue, React, Python & more.
+        Building elegant, high-performance web applications from front to back. Based in Addis Ababa, Ethiopia, working with Laravel, React, Node.js, TypeScript, Docker, and product-focused systems.
       </p>
       <div class="flex items-center gap-6 animate-fade-up" style="animation-delay:0.25s; opacity:0; animation-fill-mode:forwards;">
-        <a href="https://linkedin.com/in/surafel-kaleab" target="_blank" class="font-mono text-xs uppercase tracking-widest border-b border-ink hover:border-accent hover:text-muted transition-all pb-1">LinkedIn ↗</a>
-        <!-- <a href="https://github.com/SuraKal" target="_blank" class="font-mono text-xs uppercase tracking-widest border-b border-ink hover:border-accent hover:text-muted transition-all pb-1">GitHub ↗</a> -->
-        <a href="assets/Surafel Resume.pdf" download class="font-mono text-xs uppercase tracking-widest border-b border-accent text-accent hover:border-ink hover:text-ink transition-all pb-1">↓ Resume</a>
-        <a href="#projects" class="font-mono text-xs uppercase tracking-widest border-b border-ink hover:border-accent hover:text-muted transition-all pb-1">See Work ↓</a>
+        <a href="https://linkedin.com/in/surafel-kaleab" target="_blank" rel="noreferrer" class="font-mono text-xs uppercase tracking-widest border-b border-ink hover:border-accent hover:text-muted transition-all pb-1">LinkedIn</a>
+        <a href="https://github.com/SuraKal" target="_blank" rel="noreferrer" class="font-mono text-xs uppercase tracking-widest border-b border-ink hover:border-accent hover:text-muted transition-all pb-1">GitHub</a>
+        <a href="assets/Surafel Resume.pdf" download class="font-mono text-xs uppercase tracking-widest border-b border-accent text-accent hover:border-ink hover:text-ink transition-all pb-1">Resume</a>
+        <a href="#projects" class="font-mono text-xs uppercase tracking-widest border-b border-ink hover:border-accent hover:text-muted transition-all pb-1">See Work</a>
       </div>
     </div>
 
-    <!-- Stats row -->
     <div class="mt-16 pt-8 border-t border-border grid grid-cols-3 gap-4 max-w-lg animate-fade-up" style="animation-delay:0.35s; opacity:0; animation-fill-mode:forwards;">
       <div>
         <div class="text-3xl font-display font-800">4<span class="text-accent">+</span></div>
         <div class="section-label mt-1">Years Exp.</div>
       </div>
       <div>
-        <div class="text-3xl font-display font-800">7<span class="text-accent">+</span></div>
+        <div class="text-3xl font-display font-800">16<span class="text-accent">+</span></div>
         <div class="section-label mt-1">Projects</div>
       </div>
       <div>
-        <div class="text-3xl font-display font-800">4</div>
+        <div class="text-3xl font-display font-800">5</div>
         <div class="section-label mt-1">Companies</div>
       </div>
     </div>
   </div>
 
-  <!-- Scroll indicator -->
   <div class="absolute bottom-8 right-8 flex flex-col items-center gap-2 animate-fade-in" style="animation-delay:0.8s; opacity:0; animation-fill-mode:forwards;">
     <span class="section-label" style="writing-mode:vertical-rl;">Scroll</span>
-    <div class="w-px h-12 bg-muted/40 relative overflow-hidden"><div class="absolute top-0 w-full bg-accent animate-[slide_1.6s_ease-in-out_infinite]" style="height:50%; animation: scrollLine 1.6s ease-in-out infinite;"></div></div>
+    <div class="w-px h-12 bg-muted/40 relative overflow-hidden">
+      <div class="absolute top-0 w-full bg-accent" style="height:50%; animation: scrollLine 1.6s ease-in-out infinite;"></div>
+    </div>
   </div>
 </section>
 
-<!-- SKILLS MARQUEE -->
-<div class="bg-ink text-paper py-4 overflow-hidden border-y-2 border-accent relative z-10">
+<section id="about" class="px-8 md:px-16 py-24 max-w-7xl mx-auto w-full relative">
+  <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-start">
+    <div data-reveal>
+      <div class="section-label mb-3">[ 01 - About ]</div>
+      <h2 class="text-4xl md:text-5xl font-display font-800 leading-none">Building for<br><span class="text-muted">real operations</span></h2>
+    </div>
+    <div class="space-y-5 font-mono text-sm leading-relaxed text-muted" data-reveal>
+      <p>
+        I work across client platforms, CMS websites, and internal systems where reliability matters as much as presentation. A lot of my work sits behind operations teams, business workflows, and daily decision making.
+      </p>
+      <p>
+        My strongest zone is shipping full-stack products that connect clean UX with structured backend logic, whether that means ERP modules, hospitality management, gaming platforms, or branded content systems.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="bg-ink text-paper py-4 overflow-hidden border-y-2 border-accent relative z-10 marquee">
   <div class="marquee-track">
     <div class="flex items-center gap-8 pr-8 font-mono text-xs tracking-widest uppercase text-paper/70">
-      <span>Laravel</span><span class="text-accent">✦</span>
-      <span>Livewire</span><span class="text-accent">✦</span>
-      <span>Alpine.js</span><span class="text-accent">✦</span>
-      <span>Tailwind CSS</span><span class="text-accent">✦</span>
-      <span>Vue.js</span><span class="text-accent">✦</span>
-      <span>React.js</span><span class="text-accent">✦</span>
-      <span>Python</span><span class="text-accent">✦</span>
-      <span>Django</span><span class="text-accent">✦</span>
-      <span>MySQL</span><span class="text-accent">✦</span>
-      <span>PostgreSQL</span><span class="text-accent">✦</span>
-      <span>MongoDB</span><span class="text-accent">✦</span>
-      <span>RESTful APIs</span><span class="text-accent">✦</span>
-      <span>Git</span><span class="text-accent">✦</span>
-      <span>Filament</span><span class="text-accent">✦</span>
-      <span>Bootstrap</span><span class="text-accent">✦</span>
-      <span>JavaScript</span><span class="text-accent">✦</span>
+      <span>Laravel</span><span class="text-accent">+</span>
+      <span>Livewire</span><span class="text-accent">+</span>
+      <span>Alpine.js</span><span class="text-accent">+</span>
+      <span>Tailwind CSS</span><span class="text-accent">+</span>
+      <span>Vue.js</span><span class="text-accent">+</span>
+      <span>React.js</span><span class="text-accent">+</span>
+      <span>Node.js</span><span class="text-accent">+</span>
+      <span>TypeScript</span><span class="text-accent">+</span>
+      <span>Docker</span><span class="text-accent">+</span>
+      <span>PWA</span><span class="text-accent">+</span>
+      <span>Python</span><span class="text-accent">+</span>
+      <span>Django</span><span class="text-accent">+</span>
+      <span>MySQL</span><span class="text-accent">+</span>
+      <span>PostgreSQL</span><span class="text-accent">+</span>
+      <span>MongoDB</span><span class="text-accent">+</span>
+      <span>REST APIs</span><span class="text-accent">+</span>
+      <span>Filament</span><span class="text-accent">+</span>
+      <span>JavaScript</span><span class="text-accent">+</span>
     </div>
-    <!-- duplicate for infinite loop -->
     <div class="flex items-center gap-8 pr-8 font-mono text-xs tracking-widest uppercase text-paper/70">
-      <span>Laravel</span><span class="text-accent">✦</span>
-      <span>Livewire</span><span class="text-accent">✦</span>
-      <span>Alpine.js</span><span class="text-accent">✦</span>
-      <span>Tailwind CSS</span><span class="text-accent">✦</span>
-      <span>Vue.js</span><span class="text-accent">✦</span>
-      <span>React.js</span><span class="text-accent">✦</span>
-      <span>Python</span><span class="text-accent">✦</span>
-      <span>Django</span><span class="text-accent">✦</span>
-      <span>MySQL</span><span class="text-accent">✦</span>
-      <span>PostgreSQL</span><span class="text-accent">✦</span>
-      <span>MongoDB</span><span class="text-accent">✦</span>
-      <span>RESTful APIs</span><span class="text-accent">✦</span>
-      <span>Git</span><span class="text-accent">✦</span>
-      <span>Filament</span><span class="text-accent">✦</span>
-      <span>Bootstrap</span><span class="text-accent">✦</span>
-      <span>JavaScript</span><span class="text-accent">✦</span>
+      <span>Laravel</span><span class="text-accent">+</span>
+      <span>Livewire</span><span class="text-accent">+</span>
+      <span>Alpine.js</span><span class="text-accent">+</span>
+      <span>Tailwind CSS</span><span class="text-accent">+</span>
+      <span>Vue.js</span><span class="text-accent">+</span>
+      <span>React.js</span><span class="text-accent">+</span>
+      <span>Node.js</span><span class="text-accent">+</span>
+      <span>TypeScript</span><span class="text-accent">+</span>
+      <span>Docker</span><span class="text-accent">+</span>
+      <span>PWA</span><span class="text-accent">+</span>
+      <span>Python</span><span class="text-accent">+</span>
+      <span>Django</span><span class="text-accent">+</span>
+      <span>MySQL</span><span class="text-accent">+</span>
+      <span>PostgreSQL</span><span class="text-accent">+</span>
+      <span>MongoDB</span><span class="text-accent">+</span>
+      <span>REST APIs</span><span class="text-accent">+</span>
+      <span>Filament</span><span class="text-accent">+</span>
+      <span>JavaScript</span><span class="text-accent">+</span>
     </div>
   </div>
 </div>
 
-<!-- EXPERIENCE -->
 <section id="experience" class="relative px-8 md:px-16 py-24 max-w-7xl mx-auto w-full">
   <div class="flex items-start justify-between mb-16" data-reveal>
     <div>
-      <div class="section-label mb-3">[ 02 — Experience ]</div>
-      <h2 class="text-4xl md:text-5xl font-display font-800 leading-none">Where I've<br><span class="text-muted">Worked</span></h2>
+      <div class="section-label mb-3">[ 02 - Experience ]</div>
+      <h2 class="text-4xl md:text-5xl font-display font-800 leading-none">Where I&apos;ve<br><span class="text-muted">Worked</span></h2>
     </div>
     <div class="big-num hidden md:block">02</div>
   </div>
 
   <div class="space-y-0">
-
-    <!-- Job 1 -->
     <div class="group border-t border-border py-8 grid md:grid-cols-[200px_1fr_160px] gap-6 items-start hover:bg-ink/[0.02] transition-colors px-2 -mx-2 rounded" data-reveal>
       <div>
-        <div class="section-label mb-1">Mar 2025 – May 2026</div>
+        <div class="section-label mb-1">May 2026 - Jul 2026</div>
+        <div class="text-xs font-mono text-muted mt-1">Michot IT Solution</div>
+      </div>
+      <div>
+        <h3 class="text-xl font-display font-700 mb-3 group-hover:text-accent transition-colors">Full Stack Developer</h3>
+        <p class="text-sm text-muted leading-relaxed font-mono">Led major platform work on Michot Marefiya and the construction system, with Michot Marefiya serving as a comprehensive booking platform for hotels, guest houses, pensions, cars, and properties. Owned the hotels and individual owners platform end to end with Django and React, built and maintained the backend contracts used by the mobile app team, and helped move the product from a legacy implementation into a stable production-ready platform with cleaner workflows, stronger data handling, and more dependable day-to-day operations.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <span class="skill-pill text-[10px] font-mono uppercase tracking-wider border border-border px-2 py-1 rounded-sm">Django</span>
+        <span class="skill-pill text-[10px] font-mono uppercase tracking-wider border border-border px-2 py-1 rounded-sm">React</span>
+        <span class="skill-pill text-[10px] font-mono uppercase tracking-wider border border-border px-2 py-1 rounded-sm">REST API</span>
+        <span class="skill-pill text-[10px] font-mono uppercase tracking-wider border border-border px-2 py-1 rounded-sm">Booking Platform</span>
+      </div>
+    </div>
+
+    <div class="group border-t border-border py-8 grid md:grid-cols-[200px_1fr_160px] gap-6 items-start hover:bg-ink/[0.02] transition-colors px-2 -mx-2 rounded" data-reveal>
+      <div>
+        <div class="section-label mb-1">Mar 2025 - May 2026</div>
         <div class="text-xs font-mono text-muted mt-1">Nael Production</div>
       </div>
       <div>
         <h3 class="text-xl font-display font-700 mb-3 group-hover:text-accent transition-colors">Senior Software Developer</h3>
-        <p class="text-sm text-muted leading-relaxed font-mono">Built scalable web apps with Laravel, Filament & Alpine.js. Led code reviews, established quality standards, and authored technical documentation. Maintained MySQL and MongoDB databases for integrity and scalability.</p>
+        <p class="text-sm text-muted leading-relaxed font-mono">Built scalable web apps with Laravel, Filament, and Alpine.js. Led code reviews, set quality standards, and maintained MySQL and MongoDB data layers for stability and growth.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <span class="skill-pill text-[10px] font-mono uppercase tracking-wider border border-border px-2 py-1 rounded-sm">Laravel</span>
@@ -271,15 +413,14 @@ tailwind.config = {
       </div>
     </div>
 
-    <!-- Job 2 -->
     <div class="group border-t border-border py-8 grid md:grid-cols-[200px_1fr_160px] gap-6 items-start hover:bg-ink/[0.02] transition-colors px-2 -mx-2 rounded" data-reveal>
       <div>
-        <div class="section-label mb-1">Jan 2025 – Feb 2025</div>
+        <div class="section-label mb-1">Jan 2025 - Feb 2025</div>
         <div class="text-xs font-mono text-muted mt-1">Nana Digital Ads</div>
       </div>
       <div>
         <h3 class="text-xl font-display font-700 mb-3 group-hover:text-accent transition-colors">Software Developer</h3>
-        <p class="text-sm text-muted leading-relaxed font-mono">Developed responsive TALL Stack apps with mobile-first design. Collaborated with designers on pixel-perfect UIs and debugged complex front-end and back-end issues across production systems.</p>
+        <p class="text-sm text-muted leading-relaxed font-mono">Developed responsive TALL stack apps with mobile-first design and collaborated closely with design on polished, production-ready interfaces.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <span class="skill-pill text-[10px] font-mono uppercase tracking-wider border border-border px-2 py-1 rounded-sm">Tailwind</span>
@@ -288,15 +429,14 @@ tailwind.config = {
       </div>
     </div>
 
-    <!-- Job 3 -->
     <div class="group border-t border-border py-8 grid md:grid-cols-[200px_1fr_160px] gap-6 items-start hover:bg-ink/[0.02] transition-colors px-2 -mx-2 rounded" data-reveal>
       <div>
-        <div class="section-label mb-1">Sep 2024 – Dec 2024</div>
+        <div class="section-label mb-1">Sep 2024 - Dec 2024</div>
         <div class="text-xs font-mono text-muted mt-1">Two Z Business PLC</div>
       </div>
       <div>
         <h3 class="text-xl font-display font-700 mb-3 group-hover:text-accent transition-colors">Full Stack Developer</h3>
-        <p class="text-sm text-muted leading-relaxed font-mono">Architected a comprehensive HR Management System in Laravel covering payroll, attendance & employee records. Built secure RESTful APIs and optimized MySQL schemas for performance and scalability.</p>
+        <p class="text-sm text-muted leading-relaxed font-mono">Architected a full HR management system in Laravel covering payroll, attendance, and employee records, while building secure APIs and optimizing MySQL performance.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <span class="skill-pill text-[10px] font-mono uppercase tracking-wider border border-border px-2 py-1 rounded-sm">Laravel</span>
@@ -305,15 +445,14 @@ tailwind.config = {
       </div>
     </div>
 
-    <!-- Job 4 -->
     <div class="group border-t border-b border-border py-8 grid md:grid-cols-[200px_1fr_160px] gap-6 items-start hover:bg-ink/[0.02] transition-colors px-2 -mx-2 rounded" data-reveal>
       <div>
-        <div class="section-label mb-1">Jul 2023 – Aug 2024</div>
+        <div class="section-label mb-1">Jul 2023 - Aug 2024</div>
         <div class="text-xs font-mono text-muted mt-1">Everlink Digital Technologies</div>
       </div>
       <div>
         <h3 class="text-xl font-display font-700 mb-3 group-hover:text-accent transition-colors">Web Developer</h3>
-        <p class="text-sm text-muted leading-relaxed font-mono">Contributed to a large-scale ERP system built with Vanilla PHP, spanning Transportation, HR, and Blacklisting modules. Managed fleet logistics, employee records, leave tracking, and enforced restricted entity policies platform-wide.</p>
+        <p class="text-sm text-muted leading-relaxed font-mono">Contributed to a large ERP system built with vanilla PHP across transportation, HR, and restricted entity workflows.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <span class="skill-pill text-[10px] font-mono uppercase tracking-wider border border-border px-2 py-1 rounded-sm">PHP</span>
@@ -321,189 +460,332 @@ tailwind.config = {
         <span class="skill-pill text-[10px] font-mono uppercase tracking-wider border border-border px-2 py-1 rounded-sm">MySQL</span>
       </div>
     </div>
-
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects" class="bg-ink text-paper px-8 md:px-16 py-24">
-  <div class="max-w-7xl mx-auto">
-    <div class="flex items-start justify-between mb-16" data-reveal>
-      <div>
-        <div class="section-label text-paper/40 mb-3">[ 03 — Work ]</div>
-        <h2 class="text-4xl md:text-5xl font-display font-800 leading-none">Some of the<br><span class="text-accent">Projects</span></h2>
+<section id="projects" class="bg-ink text-paper px-8 md:px-16 py-24 relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-72 h-72 rounded-full bg-accent/5 blur-3xl pointer-events-none"></div>
+  <div class="max-w-7xl mx-auto relative">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10" data-reveal>
+      <div class="max-w-2xl">
+        <div class="section-label text-paper/40 mb-3">[ 03 - Projects ]</div>
+        <h2 class="text-4xl md:text-5xl font-display font-800 leading-none">Selected Work<br><span class="text-accent">by platform</span></h2>
+        <p class="mt-4 max-w-xl text-paper/55 font-mono text-sm leading-relaxed">
+          Browse client-facing products, internal systems, and CMS work through tabs instead of one long project list.
+        </p>
       </div>
       <div class="big-num hidden md:block text-paper/5">03</div>
     </div>
 
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div class="flex flex-col gap-4 mb-10" data-reveal>
+      <div class="flex items-center justify-between gap-4 flex-wrap">
+        <span class="section-label text-paper/40">Filter by platform</span>
+        <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-paper/30">16 projects</span>
+      </div>
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Project filters">
+        <button type="button" class="project-tab is-active px-4 py-2 text-xs font-mono uppercase tracking-widest rounded-full bg-white/5" data-project-tab="all" aria-pressed="true">All</button>
+        <button type="button" class="project-tab px-4 py-2 text-xs font-mono uppercase tracking-widest rounded-full bg-white/5" data-project-tab="client" aria-pressed="false">Client Sites</button>
+        <button type="button" class="project-tab px-4 py-2 text-xs font-mono uppercase tracking-widest rounded-full bg-white/5" data-project-tab="system" aria-pressed="false">Internal Systems</button>
+        <button type="button" class="project-tab px-4 py-2 text-xs font-mono uppercase tracking-widest rounded-full bg-white/5" data-project-tab="cms" aria-pressed="false">CMS</button>
+      </div>
+    </div>
 
-      <!-- Project cards -->
-      <a href="https://kangaroodevelopments.com/" target="_blank" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-reveal>
-        <div class="relative w-full h-54 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/kangaroodevelopments.png" alt="Kangaroo Developments preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="absolute inset-0 items-center justify-center flex-col gap-2 hidden" style="background: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 12px); border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center"><span class="text-white/20 text-lg">⊞</span></div>
-            <span class="font-mono text-[10px] text-white/20 uppercase tracking-widest">Add thumbnail</span>
-            <span class="font-mono text-[9px] text-white/10">assets/images/projects/kangaroo.jpg</span>
-          </div>
+    <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+      <a href="https://kangaroodevelopments.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/kangaroodevelopments.png" alt="Kangaroo Developments preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
-            <span class="section-label text-paper/30">Real Estate</span>
-            <span class="proj-arrow text-accent text-xl">↗</span>
+            <span class="section-label text-paper/30">Client Site</span>
+            <span class="proj-arrow text-accent text-xl">&rarr;</span>
           </div>
-          <h3 class="text-lg font-display font-700 mb-3 group-hover:text-accent transition-colors">Kangaroo Developments</h3>
-          <p class="text-sm text-paper/50 font-mono leading-relaxed">End-to-end real estate platform — client site & admin CMS with listings, search, filtering and inquiry management.</p>
-          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap">
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">Laravel</span>
-            <span class="text-[10px] text-paper/20">·</span>
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">Filament</span>
-            <span class="text-[10px] text-paper/20">·</span>
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">MySQL</span>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Kangaroo Developments</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Full Stack Developer</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">Real estate platform with listings, search, filtering, and inquiry management for both clients and the internal admin side.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>Laravel</span><span class="text-paper/20">&middot;</span><span>Filament</span><span class="text-paper/20">&middot;</span><span>MySQL</span>
           </div>
         </div>
       </a>
 
-      <a href="https://melat.darihabesha.com/" target="_blank" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-reveal>
-        <div class="relative w-full h-54 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/melat.png" alt="Melat Perfume preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="absolute inset-0 items-center justify-center flex-col gap-2 hidden" style="background: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 12px); border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center"><span class="text-white/20 text-lg">⊞</span></div>
-            <span class="font-mono text-[10px] text-white/20 uppercase tracking-widest">Add thumbnail</span>
-            <span class="font-mono text-[9px] text-white/10">assets/images/projects/melat.png</span>
-          </div>
+      <a href="https://melat.darihabesha.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/melat.png" alt="Melat Perfume preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
-            <span class="section-label text-paper/30">E-Commerce</span>
-            <span class="proj-arrow text-accent text-xl">↗</span>
+            <span class="section-label text-paper/30">Client Site</span>
+            <span class="proj-arrow text-accent text-xl">&rarr;</span>
           </div>
-          <h3 class="text-lg font-display font-700 mb-3 group-hover:text-accent transition-colors">Melat Perfume</h3>
-          <p class="text-sm text-paper/50 font-mono leading-relaxed">E-commerce store with product customization, secure checkout, inventory tracking and admin dashboard for product management.</p>
-          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap">
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">Laravel</span>
-            <span class="text-[10px] text-paper/20">·</span>
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">Livewire</span>
-            <span class="text-[10px] text-paper/20">·</span>
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">Tailwind</span>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Melat Perfume</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Full Stack Developer</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">E-commerce store with product customization, secure checkout, inventory tracking, and admin management tools.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>Laravel</span><span class="text-paper/20">&middot;</span><span>Livewire</span><span class="text-paper/20">&middot;</span><span>Tailwind</span>
           </div>
         </div>
       </a>
 
-      <a href="https://theamentrading.com/" target="_blank" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-reveal>
-        <div class="relative w-full h-54 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/amentrading.png" alt="The Amen Trading preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="absolute inset-0 items-center justify-center flex-col gap-2 hidden" style="background: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 12px); border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center"><span class="text-white/20 text-lg">⊞</span></div>
-            <span class="font-mono text-[10px] text-white/20 uppercase tracking-widest">Add thumbnail</span>
-            <span class="font-mono text-[9px] text-white/10">assets/images/projects/amentrading.png</span>
-          </div>
+      <a href="https://theamentrading.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/amentrading.png" alt="The Amen Trading preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
-            <span class="section-label text-paper/30">Trading</span>
-            <span class="proj-arrow text-accent text-xl">↗</span>
+            <span class="section-label text-paper/30">Client Site</span>
+            <span class="proj-arrow text-accent text-xl">&rarr;</span>
           </div>
-          <h3 class="text-lg font-display font-700 mb-3 group-hover:text-accent transition-colors">The Amen Trading</h3>
-          <p class="text-sm text-paper/50 font-mono leading-relaxed">Full-stack trading platform built end-to-end — storefront, product management and order processing system.</p>
-          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap">
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">Laravel</span>
-            <span class="text-[10px] text-paper/20">·</span>
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">Alpine.js</span>
-            <span class="text-[10px] text-paper/20">·</span>
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">MySQL</span>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">The Amen Trading</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Full Stack Developer</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">Trading platform with storefront, product management, and order processing from end to end.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>Laravel</span><span class="text-paper/20">&middot;</span><span>Alpine.js</span><span class="text-paper/20">&middot;</span><span>MySQL</span>
           </div>
         </div>
       </a>
 
-      <a href="https://naelproduction.darihabesha.com/" target="_blank" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-reveal>
-        <div class="relative w-full h-54 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/naelproduction.png" alt="Nael Production preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="absolute inset-0 items-center justify-center flex-col gap-2 hidden" style="background: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 12px); border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center"><span class="text-white/20 text-lg">⊞</span></div>
-            <span class="font-mono text-[10px] text-white/20 uppercase tracking-widest">Add thumbnail</span>
-            <span class="font-mono text-[9px] text-white/10">assets/images/projects/naelproduction.png</span>
-          </div>
+      <a href="https://naelproduction.darihabesha.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/naelproduction.png" alt="Nael Production Site preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
-            <span class="section-label text-paper/30">Agency</span>
-            <span class="proj-arrow text-accent text-xl">↗</span>
+            <span class="section-label text-paper/30">Client Site</span>
+            <span class="proj-arrow text-accent text-xl">&rarr;</span>
           </div>
-          <h3 class="text-lg font-display font-700 mb-3 group-hover:text-accent transition-colors">Nael Production Site</h3>
-          <p class="text-sm text-paper/50 font-mono leading-relaxed">Creative agency platform with SEO optimization, responsive design and social media integration for a branding studio.</p>
-          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap">
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">Laravel</span>
-            <span class="text-[10px] text-paper/20">·</span>
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">SEO</span>
-            <span class="text-[10px] text-paper/20">·</span>
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">Tailwind</span>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Nael Production Site</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Web Developer</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">Brand site with SEO, responsive layout, and social media integration for a creative agency.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>Laravel</span><span class="text-paper/20">&middot;</span><span>SEO</span><span class="text-paper/20">&middot;</span><span>Tailwind</span>
           </div>
         </div>
       </a>
 
-      <a href="https://asttrading.org/" target="_blank" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-reveal>
-        <div class="relative w-full h-54 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/asttrading.png" alt="AST E-Commerce preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="absolute inset-0 items-center justify-center flex-col gap-2 hidden" style="background: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 12px); border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center"><span class="text-white/20 text-lg">⊞</span></div>
-            <span class="font-mono text-[10px] text-white/20 uppercase tracking-widest">Add thumbnail</span>
-            <span class="font-mono text-[9px] text-white/10">assets/images/projects/asttrading.png</span>
-          </div>
+      <a href="https://asttrading.org/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/asttrading.png" alt="AST E-Commerce preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
-            <span class="section-label text-paper/30">E-Commerce</span>
-            <span class="proj-arrow text-accent text-xl">↗</span>
+            <span class="section-label text-paper/30">Client Site</span>
+            <span class="proj-arrow text-accent text-xl">&rarr;</span>
           </div>
-          <h3 class="text-lg font-display font-700 mb-3 group-hover:text-accent transition-colors">AST E-Commerce</h3>
-          <p class="text-sm text-paper/50 font-mono leading-relaxed">Furniture store with 3D visualization, room browsing, fabric customization and a full admin panel for inventory management.</p>
-          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap">
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">Laravel</span>
-            <span class="text-[10px] text-paper/20">·</span>
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">3D</span>
-            <span class="text-[10px] text-paper/20">·</span>
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">Filament</span>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">AST E-Commerce</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Full Stack Developer</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">Furniture store with 3D visualization, room browsing, fabric customization, and inventory management.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>Laravel</span><span class="text-paper/20">&middot;</span><span>3D</span><span class="text-paper/20">&middot;</span><span>Filament</span>
           </div>
         </div>
       </a>
 
-      <a href="https://darihabesha.com/" target="_blank" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-reveal>
-        <div class="relative w-full h-54 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/darihabesha.png" alt="Dari Habesha preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="absolute inset-0 items-center justify-center flex-col gap-2 hidden" style="background: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 12px); border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center"><span class="text-white/20 text-lg">⊞</span></div>
-            <span class="font-mono text-[10px] text-white/20 uppercase tracking-widest">Add thumbnail</span>
-            <span class="font-mono text-[9px] text-white/10">assets/images/projects/darihabesha.png</span>
-          </div>
+      <a href="https://darihabesha.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/darihabesha.png" alt="Dari Habesha preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
-            <span class="section-label text-paper/30">Fashion</span>
-            <span class="proj-arrow text-accent text-xl">↗</span>
+            <span class="section-label text-paper/30">Client Site</span>
+            <span class="proj-arrow text-accent text-xl">&rarr;</span>
           </div>
-          <h3 class="text-lg font-display font-700 mb-3 group-hover:text-accent transition-colors">Dari Habesha</h3>
-          <p class="text-sm text-paper/50 font-mono leading-relaxed">Fashion e-commerce featuring Habesha collections with social media integration, responsive design and seamless shopping flow.</p>
-          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap">
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">Laravel</span>
-            <span class="text-[10px] text-paper/20">·</span>
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">Livewire</span>
-            <span class="text-[10px] text-paper/20">·</span>
-            <span class="text-[10px] font-mono uppercase tracking-wider text-accent/60">Tailwind</span>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Dari Habesha</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Full Stack Developer</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">Fashion e-commerce featuring Habesha collections, responsive shopping flow, and social media integration.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>Laravel</span><span class="text-paper/20">&middot;</span><span>Livewire</span><span class="text-paper/20">&middot;</span><span>Tailwind</span>
           </div>
         </div>
       </a>
 
+      <a href="https://michotmarefia.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/michotmarefiya.png" alt="Michot Marefiya preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="section-label text-paper/30">Internal System</span>
+            <span class="proj-arrow text-accent text-xl">&rarr;</span>
+          </div>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Michot Marefiya</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Full stack for hotels and owners platform, backend for mobile app</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">Comprehensive booking platform for hotels, guest houses, pensions, cars, and properties. I owned the hotels and individual owners experience end to end, built backend services for the mobile team, and helped move the platform from a legacy system into a cleaner production-ready release.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>Django</span><span class="text-paper/20">&middot;</span><span>Node.js</span><span class="text-paper/20">&middot;</span><span>React.js</span><span class="text-paper/20">&middot;</span><span>TypeScript.js</span>
+          </div>
+        </div>
+      </a>
+
+      <article class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/placeholder.jpg" alt="Global Construction preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="section-label text-paper/30">Internal System</span>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-paper/30">Case Study</span>
+          </div>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Global Construction</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Full Stack Developer with a team of 3</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">Construction ERP for material movement, budget utilization, inventory, project progress, labour attendance tied to payroll, purchasing, QA, document control, and supplier workflows.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>ERP</span><span class="text-paper/20">&middot;</span><span>Payroll</span><span class="text-paper/20">&middot;</span><span>Inventory</span>
+          </div>
+        </div>
+      </article>
+
+      <a href="https://clinic.fanoshomecaretreatment.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/placeholder.jpg" alt="Arsema Clinic Management System preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="section-label text-paper/30">Internal System</span>
+            <span class="proj-arrow text-accent text-xl">&rarr;</span>
+          </div>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Arsema Clinic Management System</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Backend Developer</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">Healthcare ERP spanning HR, finance, card management, doctors, reception, laboratory, pharmacy, radiology, and property management operations.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>Backend</span><span class="text-paper/20">&middot;</span><span>Clinic ERP</span><span class="text-paper/20">&middot;</span><span>Finance</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://bingo.rogetco.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/placeholder.jpg" alt="Zappa Virtual Game preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="section-label text-paper/30">Internal System</span>
+            <span class="proj-arrow text-accent text-xl">&rarr;</span>
+          </div>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Zappa Virtual Game</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Full Stack Developer</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">Large-scale gaming platform featuring fast keno, bingo, and avatar experiences with support for more than 500,000 daily players.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>Gaming</span><span class="text-paper/20">&middot;</span><span>High Traffic</span><span class="text-paper/20">&middot;</span><span>Realtime</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://fanoshomecaretreatment.com/admin" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/placeholder.jpg" alt="Fanos Home Care preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="section-label text-paper/30">Internal System</span>
+            <span class="proj-arrow text-accent text-xl">&rarr;</span>
+          </div>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Fanos Home Care</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Full Stack Developer</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">Management and patient system with doctor connectivity, appointments, medical products, and doctor application workflows.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>Patient Care</span><span class="text-paper/20">&middot;</span><span>E-Commerce</span><span class="text-paper/20">&middot;</span><span>Appointments</span>
+          </div>
+        </div>
+      </a>
+
+      <article class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/placeholder.jpg" alt="Building Management System preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="section-label text-paper/30">Internal System</span>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-paper/30">Case Study</span>
+          </div>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Building Management System</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Full Stack Developer</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">Rental-focused building management platform covering property, unit, tenant, and day-to-day administration.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>Rental</span><span class="text-paper/20">&middot;</span><span>Property</span><span class="text-paper/20">&middot;</span><span>Management</span>
+          </div>
+        </div>
+      </article>
+
+      <a href="https://ethioder-final.theamentrading.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="cms" data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/ethioder.png" alt="Ethioder preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="section-label text-paper/30">CMS</span>
+            <span class="proj-arrow text-accent text-xl">&rarr;</span>
+          </div>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Ethioder</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: CMS Developer</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">CMS website for Ethioder Group designed to present the company and its sectors in a polished and visual way.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>CMS</span><span class="text-paper/20">&middot;</span><span>Corporate</span><span class="text-paper/20">&middot;</span><span>Brand Story</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://newsletterv1.theamentrading.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="cms" data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/neqedem.png" alt="Neqdem Newsletter preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="section-label text-paper/30">CMS</span>
+            <span class="proj-arrow text-accent text-xl">&rarr;</span>
+          </div>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Neqdem Newsletter</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: CMS Developer</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">Newsletter platform focused on editorial publishing and clean content presentation.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>Newsletter</span><span class="text-paper/20">&middot;</span><span>CMS</span><span class="text-paper/20">&middot;</span><span>Publishing</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://sole-safe-v5.theamentrading.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="cms" data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/solesafe.png" alt="Sole Safe preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="section-label text-paper/30">CMS</span>
+            <span class="proj-arrow text-accent text-xl">&rarr;</span>
+          </div>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Sole Safe</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: CMS Developer</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">CMS build for the Sole Safe brand with campaign-friendly pages and structured business content.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>CMS</span><span class="text-paper/20">&middot;</span><span>Brand</span><span class="text-paper/20">&middot;</span><span>Content</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://tboss-garment-v2.theamentrading.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="cms" data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/tboss.png" alt="Tboss preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="section-label text-paper/30">CMS</span>
+            <span class="proj-arrow text-accent text-xl">&rarr;</span>
+          </div>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Tboss</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: CMS Developer</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">Garment CMS for brand presentation, product storytelling, and structured catalog content.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>CMS</span><span class="text-paper/20">&middot;</span><span>Garments</span><span class="text-paper/20">&middot;</span><span>Catalog</span>
+          </div>
+        </div>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- SKILLS -->
 <section class="px-8 md:px-16 py-24 max-w-7xl mx-auto">
   <div class="mb-16" data-reveal>
-    <div class="section-label mb-3">[ 04 — Stack ]</div>
-    <h2 class="text-4xl md:text-5xl font-display font-800 leading-none">Tools &<br><span class="text-muted">Technologies</span></h2>
+    <div class="section-label mb-3">[ 04 - Stack ]</div>
+    <h2 class="text-4xl md:text-5xl font-display font-800 leading-none">Tools &amp;<br><span class="text-muted">Technologies</span></h2>
   </div>
   <div class="flex flex-wrap gap-3" data-reveal>
     <span class="skill-pill font-mono text-sm border border-border px-4 py-2 rounded-sm cursor-default">Laravel</span>
@@ -512,6 +794,10 @@ tailwind.config = {
     <span class="skill-pill font-mono text-sm border border-border px-4 py-2 rounded-sm cursor-default">Tailwind CSS</span>
     <span class="skill-pill font-mono text-sm border border-border px-4 py-2 rounded-sm cursor-default">Vue.js</span>
     <span class="skill-pill font-mono text-sm border border-border px-4 py-2 rounded-sm cursor-default">React.js</span>
+    <span class="skill-pill font-mono text-sm border border-border px-4 py-2 rounded-sm cursor-default">Node.js</span>
+    <span class="skill-pill font-mono text-sm border border-border px-4 py-2 rounded-sm cursor-default">TypeScript</span>
+    <span class="skill-pill font-mono text-sm border border-border px-4 py-2 rounded-sm cursor-default">Docker</span>
+    <span class="skill-pill font-mono text-sm border border-border px-4 py-2 rounded-sm cursor-default">PWA</span>
     <span class="skill-pill font-mono text-sm border border-border px-4 py-2 rounded-sm cursor-default">Python</span>
     <span class="skill-pill font-mono text-sm border border-border px-4 py-2 rounded-sm cursor-default">Django</span>
     <span class="skill-pill font-mono text-sm border border-border px-4 py-2 rounded-sm cursor-default">Filament</span>
@@ -528,32 +814,31 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- AI TOOLS -->
 <section class="px-8 md:px-16 py-20 bg-ink text-paper border-t border-white/10">
   <div class="max-w-7xl mx-auto">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-10" data-reveal>
       <div class="max-w-lg">
         <div class="section-label text-paper/40 mb-3">[ AI-Augmented Development ]</div>
         <h2 class="text-3xl md:text-4xl font-display font-800 leading-tight mb-5">
-          I also leverage<br><span class="text-accent">AI Agents</span> when needed.
+          I also work with<br><span class="text-accent">AI agents</span> when needed.
         </h2>
         <p class="font-mono text-sm text-paper/60 leading-relaxed">
-          Beyond traditional development, I'm comfortable working alongside modern AI coding agents — using tools like <span class="text-accent">OpenAI Codex</span> and <span class="text-accent">Claude Code</span> to accelerate development, scaffold complex features, and maintain high code quality. I know when to leverage AI and when human judgment matters most.
+          I use modern coding agents to move faster on scaffolding, debugging, and repetitive implementation work while keeping architectural and product decisions intentional.
         </p>
       </div>
       <div class="flex flex-col gap-4 min-w-[240px]">
         <div class="flex items-center gap-4 border border-white/10 rounded-lg p-4 hover:border-accent/40 transition-colors group">
-          <div class="w-10 h-10 rounded-md bg-accent/10 flex items-center justify-center text-accent font-mono text-lg group-hover:bg-accent/20 transition-colors">⚡</div>
+          <div class="w-10 h-10 rounded-md bg-accent/10 flex items-center justify-center text-accent font-mono text-lg group-hover:bg-accent/20 transition-colors">AI</div>
           <div>
             <div class="font-display font-700 text-sm text-paper">OpenAI Codex</div>
             <div class="font-mono text-xs text-paper/40 mt-0.5">AI pair programming agent</div>
           </div>
         </div>
         <div class="flex items-center gap-4 border border-white/10 rounded-lg p-4 hover:border-accent/40 transition-colors group">
-          <div class="w-10 h-10 rounded-md bg-accent/10 flex items-center justify-center text-accent font-mono text-lg group-hover:bg-accent/20 transition-colors">◆</div>
+          <div class="w-10 h-10 rounded-md bg-accent/10 flex items-center justify-center text-accent font-mono text-lg group-hover:bg-accent/20 transition-colors">CC</div>
           <div>
             <div class="font-display font-700 text-sm text-paper">Claude Code</div>
-            <div class="font-mono text-xs text-paper/40 mt-0.5">Agentic coding & reasoning</div>
+            <div class="font-mono text-xs text-paper/40 mt-0.5">Agentic coding and reasoning</div>
           </div>
         </div>
       </div>
@@ -561,83 +846,116 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- CONTACT -->
 <section id="contact" class="px-8 md:px-16 py-24 bg-ink text-paper">
   <div class="max-w-7xl mx-auto text-center">
-    <div class="section-label text-paper/40 mb-6" data-reveal>[ 05 — Contact ]</div>
+    <div class="section-label text-paper/40 mb-6" data-reveal>[ 05 - Contact ]</div>
     <h2 class="text-5xl md:text-7xl font-display font-800 leading-none mb-8" data-reveal>
-      Let's Build<br>
+      Let&apos;s Build<br>
       <span class="text-accent">Something.</span>
     </h2>
     <p class="text-paper/50 font-mono text-sm max-w-sm mx-auto mb-12" data-reveal>
       Open to new opportunities, freelance projects, and collaborations.
     </p>
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4" data-reveal>
-      <a href="mailto:surafelkaleab68@gmail.com"
-         class="bg-accent text-ink font-display font-700 px-8 py-4 text-sm uppercase tracking-widest hover:bg-paper transition-all duration-300 rounded-sm">
+      <a href="mailto:surafelkaleab68@gmail.com" class="bg-accent text-ink font-display font-700 px-8 py-4 text-sm uppercase tracking-widest hover:bg-paper transition-all duration-300 rounded-sm">
         surafelkaleab68@gmail.com
       </a>
-      <a href="https://linkedin.com/in/surafel-kaleab" target="_blank"
-         class="border border-paper/30 text-paper font-mono text-sm px-8 py-4 uppercase tracking-widest hover:border-accent hover:text-accent transition-all duration-300 rounded-sm">
-        LinkedIn ↗
+      <a href="https://linkedin.com/in/surafel-kaleab" target="_blank" rel="noreferrer" class="border border-paper/30 text-paper font-mono text-sm px-8 py-4 uppercase tracking-widest hover:border-accent hover:text-accent transition-all duration-300 rounded-sm">
+        LinkedIn
       </a>
-      <!-- <a href="https://github.com/SuraKal" target="_blank"
-         class="border border-paper/30 text-paper font-mono text-sm px-8 py-4 uppercase tracking-widest hover:border-accent hover:text-accent transition-all duration-300 rounded-sm">
-        GitHub ↗
-      </a> -->
-      <a href="assets/Surafel Resume.pdf" download
-         class="border border-accent text-accent font-mono text-sm px-8 py-4 uppercase tracking-widest hover:bg-accent hover:text-ink transition-all duration-300 rounded-sm">
-        ↓ Resume
+      <a href="assets/Surafel Resume.pdf" download class="border border-accent text-accent font-mono text-sm px-8 py-4 uppercase tracking-widest hover:bg-accent hover:text-ink transition-all duration-300 rounded-sm">
+        Resume
       </a>
     </div>
-    <div class="mt-6 font-mono text-paper/30 text-sm" data-reveal>+251 977 421 152 · Addis Ababa, Ethiopia</div>
+    <div class="mt-6 font-mono text-paper/30 text-sm" data-reveal>+251 977 421 152 | Addis Ababa, Ethiopia</div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer class="bg-ink border-t border-white/10 px-8 py-6 flex flex-col sm:flex-row items-center justify-between">
   <span class="font-display font-800 text-paper text-sm tracking-widest">SK<span class="text-accent">.</span></span>
   <div class="flex items-center gap-6 mt-2 sm:mt-0">
-    <!-- <a href="https://github.com/SuraKal" target="_blank" class="font-mono text-paper/30 text-xs hover:text-accent transition-colors">GitHub ↗</a> -->
-    <a href="https://linkedin.com/in/surafel-kaleab" target="_blank" class="font-mono text-paper/30 text-xs hover:text-accent transition-colors">LinkedIn ↗</a>
-    <span class="font-mono text-paper/30 text-xs">© 2026 Surafel Kaleab</span>
+    <a href="https://linkedin.com/in/surafel-kaleab" target="_blank" rel="noreferrer" class="font-mono text-paper/30 text-xs hover:text-accent transition-colors">LinkedIn</a>
+    <span class="font-mono text-paper/30 text-xs">&copy; 2026 Surafel Kaleab</span>
   </div>
 </footer>
 
 <script>
-  // Cursor
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursorRing');
-  document.addEventListener('mousemove', e => {
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-    setTimeout(() => {
-      ring.style.left = e.clientX + 'px';
-      ring.style.top = e.clientY + 'px';
-    }, 60);
-  });
-  document.querySelectorAll('a, button').forEach(el => {
-    el.addEventListener('mouseenter', () => { ring.style.transform = 'translate(-50%,-50%) scale(1.8)'; ring.style.borderColor = '#c8f04c'; });
-    el.addEventListener('mouseleave', () => { ring.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.borderColor = '#0d0d0d'; });
-  });
+  const cursor = document.getElementById("cursor");
+  const ring = document.getElementById("cursorRing");
 
-  // Scroll reveal
+  if (cursor && ring && window.matchMedia("(min-width: 768px)").matches) {
+    document.addEventListener("mousemove", (event) => {
+      cursor.style.left = event.clientX + "px";
+      cursor.style.top = event.clientY + "px";
+      setTimeout(() => {
+        ring.style.left = event.clientX + "px";
+        ring.style.top = event.clientY + "px";
+      }, 60);
+    });
+
+    document.querySelectorAll("a, button").forEach((element) => {
+      element.addEventListener("mouseenter", () => {
+        ring.style.transform = "translate(-50%,-50%) scale(1.8)";
+        ring.style.borderColor = "#c8f04c";
+      });
+      element.addEventListener("mouseleave", () => {
+        ring.style.transform = "translate(-50%,-50%) scale(1)";
+        ring.style.borderColor = "#0d0d0d";
+      });
+    });
+  }
+
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
+    entries.forEach((entry, index) => {
       if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        setTimeout(() => entry.target.classList.add("visible"), index * 80);
       }
     });
   }, { threshold: 0.1 });
-  document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
-</script>
 
-<style>
-@keyframes scrollLine {
-  0% { transform: translateY(-100%); opacity: 1; }
-  100% { transform: translateY(200%); opacity: 0; }
-}
-</style>
+  document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+
+  const tabs = Array.from(document.querySelectorAll("[data-project-tab]"));
+  const cards = Array.from(document.querySelectorAll("[data-project-card]"));
+  const cardsContainer = cards.length > 0 ? cards[0].parentElement : null;
+  const categoryPriority = { system: 0, client: 1, cms: 2 };
+
+  function setProjectFilter(filter) {
+    if (cardsContainer) {
+      const sortedCards = [...cards].sort((left, right) => {
+        const leftPriority = categoryPriority[left.dataset.projectCategory] ?? 99;
+        const rightPriority = categoryPriority[right.dataset.projectCategory] ?? 99;
+        return leftPriority - rightPriority;
+      });
+
+      const orderedCards = filter === "all"
+        ? sortedCards
+        : sortedCards.filter((card) => card.dataset.projectCategory === filter);
+
+      orderedCards.forEach((card) => cardsContainer.appendChild(card));
+    }
+
+    tabs.forEach((tab) => {
+      const active = tab.dataset.projectTab === filter;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    cards.forEach((card) => {
+      const category = card.dataset.projectCategory;
+      const show = filter === "all" || category === filter;
+      card.classList.toggle("project-hidden", !show);
+    });
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      setProjectFilter(tab.dataset.projectTab);
+    });
+  });
+
+  setProjectFilter("all");
+</script>
 
 </body>
 </html>
