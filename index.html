@@ -381,7 +381,7 @@ tailwind.config = {
   <div class="space-y-0">
     <div class="group border-t border-border py-8 grid md:grid-cols-[200px_1fr_160px] gap-6 items-start hover:bg-ink/[0.02] transition-colors px-2 -mx-2 rounded" data-reveal>
       <div>
-        <div class="section-label mb-1">May 2026 - Jul 2026</div>
+        <div class="section-label mb-1">May 2026 - Sep 2026</div>
         <div class="text-xs font-mono text-muted mt-1">Michot IT Solution</div>
       </div>
       <div>
@@ -484,13 +484,49 @@ tailwind.config = {
       </div>
       <div class="flex flex-wrap gap-2" role="tablist" aria-label="Project filters">
         <button type="button" class="project-tab is-active px-4 py-2 text-xs font-mono uppercase tracking-widest rounded-full bg-white/5" data-project-tab="all" aria-pressed="true">All</button>
+        <button type="button" class="project-tab px-4 py-2 text-xs font-mono uppercase tracking-widest rounded-full bg-white/5" data-project-tab="cms" aria-pressed="false">CMS</button>
         <button type="button" class="project-tab px-4 py-2 text-xs font-mono uppercase tracking-widest rounded-full bg-white/5" data-project-tab="client" aria-pressed="false">Client Sites</button>
         <button type="button" class="project-tab px-4 py-2 text-xs font-mono uppercase tracking-widest rounded-full bg-white/5" data-project-tab="system" aria-pressed="false">Internal Systems</button>
-        <button type="button" class="project-tab px-4 py-2 text-xs font-mono uppercase tracking-widest rounded-full bg-white/5" data-project-tab="cms" aria-pressed="false">CMS</button>
       </div>
     </div>
 
     <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+      <article class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-project-featured data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/bms.png" alt="Building Management System preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="section-label text-paper/30">Internal System</span>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-paper/30">Case Study</span>
+          </div>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Building Management System</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Full Stack Developer</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">ERP for building workflows covering rental management, finance, and HR — property and unit administration, tenant billing and collections, work orders, and staff management in one system.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>ERP</span><span class="text-paper/20">&middot;</span><span>Finance</span><span class="text-paper/20">&middot;</span><span>HR</span><span class="text-paper/20">&middot;</span><span>Rental</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-project-featured data-reveal>
+        <div class="relative w-full h-56 overflow-hidden bg-white/5">
+          <img src="assets/images/projects/distributor.png" alt="Dachi Distributors System preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+        </div>
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="section-label text-paper/30">Internal System</span>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-paper/30">Case Study</span>
+          </div>
+          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Dachi Distributors System</h3>
+          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Full Stack Developer</div>
+          <p class="text-sm text-paper/50 font-mono leading-relaxed">Distributor operations platform handling store management, credit management, dispatches, and sales and transactions end to end, with four distinct user roles keeping workflows separated and accountable.</p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
+            <span>Distribution</span><span class="text-paper/20">&middot;</span><span>Credit</span><span class="text-paper/20">&middot;</span><span>Sales</span><span class="text-paper/20">&middot;</span><span>4 Roles</span>
+          </div>
+        </div>
+      </article>
+
       <a href="https://kangaroodevelopments.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
           <img src="assets/images/projects/kangaroodevelopments.png" alt="Kangaroo Developments preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
@@ -509,14 +545,14 @@ tailwind.config = {
         </div>
       </a>
 
-      <a href="https://melat.darihabesha.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
+      <article class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
           <img src="assets/images/projects/melat.png" alt="Melat Perfume preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
             <span class="section-label text-paper/30">Client Site</span>
-            <span class="proj-arrow text-accent text-xl">&rarr;</span>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-paper/30">Case Study</span>
           </div>
           <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Melat Perfume</h3>
           <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Full Stack Developer</div>
@@ -525,7 +561,7 @@ tailwind.config = {
             <span>Laravel</span><span class="text-paper/20">&middot;</span><span>Livewire</span><span class="text-paper/20">&middot;</span><span>Tailwind</span>
           </div>
         </div>
-      </a>
+      </article>
 
       <a href="https://theamentrading.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
@@ -545,14 +581,14 @@ tailwind.config = {
         </div>
       </a>
 
-      <a href="https://naelproduction.darihabesha.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
+      <article class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
           <img src="assets/images/projects/naelproduction.png" alt="Nael Production Site preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
             <span class="section-label text-paper/30">Client Site</span>
-            <span class="proj-arrow text-accent text-xl">&rarr;</span>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-paper/30">Case Study</span>
           </div>
           <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Nael Production Site</h3>
           <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Web Developer</div>
@@ -561,7 +597,7 @@ tailwind.config = {
             <span>Laravel</span><span class="text-paper/20">&middot;</span><span>SEO</span><span class="text-paper/20">&middot;</span><span>Tailwind</span>
           </div>
         </div>
-      </a>
+      </article>
 
       <a href="https://asttrading.org/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
@@ -617,14 +653,14 @@ tailwind.config = {
         </div>
       </a>
 
-      <article class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-reveal>
+      <a href="https://globalconstructionerp.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
           <img src="assets/images/projects/placeholder.jpg" alt="Global Construction preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
             <span class="section-label text-paper/30">Internal System</span>
-            <span class="font-mono text-[10px] uppercase tracking-widest text-paper/30">Case Study</span>
+            <span class="proj-arrow text-accent text-xl">&rarr;</span>
           </div>
           <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Global Construction</h3>
           <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Full Stack Developer with a team of 3</div>
@@ -633,7 +669,7 @@ tailwind.config = {
             <span>ERP</span><span class="text-paper/20">&middot;</span><span>Payroll</span><span class="text-paper/20">&middot;</span><span>Inventory</span>
           </div>
         </div>
-      </article>
+      </a>
 
       <a href="https://clinic.fanoshomecaretreatment.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
@@ -689,45 +725,9 @@ tailwind.config = {
         </div>
       </a>
 
-      <article class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-reveal>
-        <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/placeholder.jpg" alt="Building Management System preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-        </div>
-        <div class="p-6">
-          <div class="flex items-start justify-between mb-4">
-            <span class="section-label text-paper/30">Internal System</span>
-            <span class="font-mono text-[10px] uppercase tracking-widest text-paper/30">Case Study</span>
-          </div>
-          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Building Management System</h3>
-          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: Full Stack Developer</div>
-          <p class="text-sm text-paper/50 font-mono leading-relaxed">Rental-focused building management platform covering property, unit, tenant, and day-to-day administration.</p>
-          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
-            <span>Rental</span><span class="text-paper/20">&middot;</span><span>Property</span><span class="text-paper/20">&middot;</span><span>Management</span>
-          </div>
-        </div>
-      </article>
-
-      <a href="https://ethioder-final.theamentrading.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="cms" data-reveal>
-        <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/ethioder.png" alt="Ethioder preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
-        </div>
-        <div class="p-6">
-          <div class="flex items-start justify-between mb-4">
-            <span class="section-label text-paper/30">CMS</span>
-            <span class="proj-arrow text-accent text-xl">&rarr;</span>
-          </div>
-          <h3 class="text-lg font-display font-700 mb-2 group-hover:text-accent transition-colors">Ethioder</h3>
-          <div class="mb-3 text-[10px] font-mono uppercase tracking-widest text-paper/35">Role: CMS Developer</div>
-          <p class="text-sm text-paper/50 font-mono leading-relaxed">CMS website for Ethioder Group designed to present the company and its sectors in a polished and visual way.</p>
-          <div class="mt-5 pt-4 border-t border-white/10 flex gap-2 flex-wrap text-[10px] font-mono uppercase tracking-wider text-accent/60">
-            <span>CMS</span><span class="text-paper/20">&middot;</span><span>Corporate</span><span class="text-paper/20">&middot;</span><span>Brand Story</span>
-          </div>
-        </div>
-      </a>
-
       <a href="https://newsletterv1.theamentrading.com/" target="_blank" rel="noreferrer" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="cms" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/neqedem.png" alt="Neqdem Newsletter preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+          <img src="assets/images/projects/neqedem.jpg" alt="Neqdem Newsletter preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -918,13 +918,18 @@ tailwind.config = {
   const tabs = Array.from(document.querySelectorAll("[data-project-tab]"));
   const cards = Array.from(document.querySelectorAll("[data-project-card]"));
   const cardsContainer = cards.length > 0 ? cards[0].parentElement : null;
-  const categoryPriority = { system: 0, client: 1, cms: 2 };
+  const categoryPriority = { cms: 0, client: 1, system: 2 };
+
+  function cardSortValue(card) {
+    if (card.dataset.projectFeatured !== undefined) return 0;
+    return 1 + (categoryPriority[card.dataset.projectCategory] ?? 99);
+  }
 
   function setProjectFilter(filter) {
     if (cardsContainer) {
       const sortedCards = [...cards].sort((left, right) => {
-        const leftPriority = categoryPriority[left.dataset.projectCategory] ?? 99;
-        const rightPriority = categoryPriority[right.dataset.projectCategory] ?? 99;
+        const leftPriority = cardSortValue(left);
+        const rightPriority = cardSortValue(right);
         return leftPriority - rightPriority;
       });
 
