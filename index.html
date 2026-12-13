@@ -16,226 +16,9 @@
 <meta name="twitter:image" content="https://surafel-portfolio-pi.vercel.app/assets/images/sk_logo_dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      fontFamily: {
-        display: ["Syne", "sans-serif"],
-        mono: ["DM Mono", "monospace"],
-      },
-      colors: {
-        ink: "#0d0d0d",
-        paper: "#f5f2eb",
-        accent: "#c8f04c",
-        muted: "#6b6b6b",
-        border: "#e0ddd6",
-      },
-      keyframes: {
-        fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(24px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-      },
-      animation: {
-        "fade-up": "fadeUp 0.7s ease forwards",
-        "fade-in": "fadeIn 0.6s ease forwards",
-      },
-    },
-  },
-};
-</script>
-<style>
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: #f5f2eb;
-    color: #0d0d0d;
-    font-family: "Syne", sans-serif;
-    cursor: none;
-  }
-
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.45;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  }
-
-  .cursor {
-    position: fixed;
-    width: 10px;
-    height: 10px;
-    background: #c8f04c;
-    border-radius: 999px;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    mix-blend-mode: multiply;
-  }
-
-  .cursor-ring {
-    position: fixed;
-    width: 36px;
-    height: 36px;
-    border: 1.5px solid #0d0d0d;
-    border-radius: 999px;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .section-label {
-    font-family: "DM Mono", monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #6b6b6b;
-  }
-
-  .nav-link {
-    position: relative;
-    font-family: "DM Mono", monospace;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 1px;
-    background: #c8f04c;
-    transition: width 0.3s;
-  }
-
-  .nav-link:hover::after { width: 100%; }
-
-  .hero-name {
-    font-size: clamp(52px, 10vw, 120px);
-    font-weight: 800;
-    line-height: 0.9;
-    letter-spacing: -0.03em;
-  }
-
-  .big-num {
-    font-size: clamp(80px, 15vw, 160px);
-    font-weight: 800;
-    color: transparent;
-    -webkit-text-stroke: 1px #e0ddd6;
-    line-height: 1;
-    pointer-events: none;
-  }
-
-  .marquee {
-    overflow: hidden;
-  }
-
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee 28s linear infinite;
-  }
-
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  .skill-pill {
-    transition: all 0.2s;
-  }
-
-  .skill-pill:hover {
-    background: #c8f04c;
-    color: #0d0d0d;
-    transform: translateY(-2px);
-  }
-
-  .proj-card {
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    border: 1px solid rgba(224, 221, 214, 0.18);
-  }
-
-  .proj-card > .relative {
-    padding: 16px;
-  }
-
-  .proj-card > .relative > img {
-    width: 100%;
-    height: 100%;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    object-fit: contain;
-    object-position: center;
-    background: rgba(255, 255, 255, 0.04);
-  }
-
-  .proj-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.09);
-    border-color: #c8f04c;
-  }
-
-  .proj-card:hover .proj-arrow { transform: translate(3px, -3px); }
-  .proj-arrow { transition: transform 0.25s; }
-
-  .project-tab {
-    transition: all 0.2s ease;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: rgba(245, 242, 235, 0.7);
-  }
-
-  .project-tab:hover {
-    border-color: rgba(200, 240, 76, 0.4);
-    color: #f5f2eb;
-  }
-
-  .project-tab.is-active {
-    background: #c8f04c;
-    border-color: #c8f04c;
-    color: #0d0d0d;
-  }
-
-  [data-reveal] {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-
-  [data-reveal].visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .project-hidden {
-    display: none !important;
-  }
-
-  @keyframes scrollLine {
-    0% { transform: translateY(-100%); opacity: 1; }
-    100% { transform: translateY(200%); opacity: 0; }
-  }
-
-  @media (max-width: 767px) {
-    body { cursor: auto; }
-    .cursor, .cursor-ring { display: none; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
 
@@ -518,7 +301,7 @@ tailwind.config = {
     <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
       <a href="project.html?slug=building-management-system" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-project-featured data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/bms.png" alt="Building Management System preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+          <img src="assets/images/projects/bms.webp" alt="Building Management System preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" onerror="this.src='assets/images/projects/placeholder.webp';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -536,7 +319,7 @@ tailwind.config = {
 
       <a href="project.html?slug=sweatbox-apg" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-project-featured data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/SweatBox/Thumbnail.png" alt="SweatBox APG preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+          <img src="assets/images/projects/SweatBox/Thumbnail.webp" alt="SweatBox APG preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" onerror="this.src='assets/images/projects/placeholder.webp';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -554,7 +337,7 @@ tailwind.config = {
 
       <a href="project.html?slug=construction-management-system" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-project-featured data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/Construction System/Thumbnail.png" alt="Construction Management System preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+          <img src="assets/images/projects/Construction System/Thumbnail.webp" alt="Construction Management System preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" onerror="this.src='assets/images/projects/placeholder.webp';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -572,7 +355,7 @@ tailwind.config = {
 
       <a href="project.html?slug=restaurant-management-system" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-project-featured data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/Restaurant/Thumbnail.png" alt="Restaurant Management System preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+          <img src="assets/images/projects/Restaurant/Thumbnail.webp" alt="Restaurant Management System preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" onerror="this.src='assets/images/projects/placeholder.webp';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -590,7 +373,7 @@ tailwind.config = {
 
       <a href="project.html?slug=dachi-distributors" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/distributor.png" alt="Dachi Distributors System preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+          <img src="assets/images/projects/distributor.webp" alt="Dachi Distributors System preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" onerror="this.src='assets/images/projects/placeholder.webp';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -608,7 +391,7 @@ tailwind.config = {
 
       <a href="project.html?slug=michot-marefiya" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/michotmarefiya.png" alt="Michot Marefiya preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+          <img src="assets/images/projects/michotmarefiya.webp" alt="Michot Marefiya preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" onerror="this.src='assets/images/projects/placeholder.webp';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -626,7 +409,7 @@ tailwind.config = {
 
       <a href="project.html?slug=arsema-clinic" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/placeholder.jpg" alt="Arsema Clinic Management System preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+          <img src="assets/images/projects/placeholder.webp" alt="Arsema Clinic Management System preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -644,7 +427,7 @@ tailwind.config = {
 
       <a href="project.html?slug=zappa-virtual-game" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/placeholder.jpg" alt="Zappa Virtual Game preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+          <img src="assets/images/projects/placeholder.webp" alt="Zappa Virtual Game preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -662,7 +445,7 @@ tailwind.config = {
 
       <a href="project.html?slug=fanos-home-care" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="system" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/placeholder.jpg" alt="Fanos Home Care preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+          <img src="assets/images/projects/placeholder.webp" alt="Fanos Home Care preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -680,7 +463,7 @@ tailwind.config = {
 
       <a href="project.html?slug=kangaroo-developments" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/kangaroodevelopments.png" alt="Kangaroo Developments preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+          <img src="assets/images/projects/kangaroodevelopments.webp" alt="Kangaroo Developments preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" onerror="this.src='assets/images/projects/placeholder.webp';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -698,7 +481,7 @@ tailwind.config = {
 
       <a href="project.html?slug=melat-perfume" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/melat.png" alt="Melat Perfume preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+          <img src="assets/images/projects/melat.webp" alt="Melat Perfume preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" onerror="this.src='assets/images/projects/placeholder.webp';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -716,7 +499,7 @@ tailwind.config = {
 
       <a href="project.html?slug=the-amen-trading" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/amentrading.png" alt="The Amen Trading preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+          <img src="assets/images/projects/amentrading.webp" alt="The Amen Trading preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" onerror="this.src='assets/images/projects/placeholder.webp';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -734,7 +517,7 @@ tailwind.config = {
 
       <a href="project.html?slug=nael-production" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/naelproduction.png" alt="Nael Production Site preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+          <img src="assets/images/projects/naelproduction.webp" alt="Nael Production Site preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" onerror="this.src='assets/images/projects/placeholder.webp';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -752,7 +535,7 @@ tailwind.config = {
 
       <a href="project.html?slug=ast-ecommerce" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/asttrading.png" alt="AST E-Commerce preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+          <img src="assets/images/projects/asttrading.webp" alt="AST E-Commerce preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" onerror="this.src='assets/images/projects/placeholder.webp';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -770,7 +553,7 @@ tailwind.config = {
 
       <a href="project.html?slug=dari-habesha" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="client" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/darihabesha.png" alt="Dari Habesha preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+          <img src="assets/images/projects/darihabesha.webp" alt="Dari Habesha preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" onerror="this.src='assets/images/projects/placeholder.webp';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -788,7 +571,7 @@ tailwind.config = {
 
       <a href="project.html?slug=neqdem-newsletter" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="cms" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/neqedem.jpg" alt="Neqdem Newsletter preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+          <img src="assets/images/projects/neqedem.webp" alt="Neqdem Newsletter preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" onerror="this.src='assets/images/projects/placeholder.webp';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -806,7 +589,7 @@ tailwind.config = {
 
       <a href="project.html?slug=sole-safe" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="cms" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/solesafe.png" alt="Sole Safe preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+          <img src="assets/images/projects/solesafe.webp" alt="Sole Safe preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" onerror="this.src='assets/images/projects/placeholder.webp';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -824,7 +607,7 @@ tailwind.config = {
 
       <a href="project.html?slug=tboss" class="proj-card bg-white/5 rounded-lg overflow-hidden block group" data-project-card data-project-category="cms" data-reveal>
         <div class="relative w-full h-56 overflow-hidden bg-white/5">
-          <img src="assets/images/projects/tboss.png" alt="Tboss preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='assets/images/projects/placeholder.jpg';">
+          <img src="assets/images/projects/tboss.webp" alt="Tboss preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" onerror="this.src='assets/images/projects/placeholder.webp';">
         </div>
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
@@ -1012,34 +795,64 @@ tailwind.config = {
   const ring = document.getElementById("cursorRing");
 
   if (cursor && ring && window.matchMedia("(min-width: 768px)").matches) {
+    let mouseX = -100;
+    let mouseY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let rafActive = false;
+
+    function tickCursor() {
+      ringX += (mouseX - ringX) * 0.25;
+      ringY += (mouseY - ringY) * 0.25;
+      cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%) scale(${ring.dataset.hover === "1" ? 1.8 : 1})`;
+      if (Math.abs(mouseX - ringX) > 0.3 || Math.abs(mouseY - ringY) > 0.3) {
+        requestAnimationFrame(tickCursor);
+      } else {
+        rafActive = false;
+      }
+    }
+
     document.addEventListener("mousemove", (event) => {
-      cursor.style.left = event.clientX + "px";
-      cursor.style.top = event.clientY + "px";
-      setTimeout(() => {
-        ring.style.left = event.clientX + "px";
-        ring.style.top = event.clientY + "px";
-      }, 60);
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+      if (!rafActive) {
+        rafActive = true;
+        requestAnimationFrame(tickCursor);
+      }
+    }, { passive: true });
+
+    document.addEventListener("mouseover", (event) => {
+      if (event.target.closest("a, button")) {
+        ring.dataset.hover = "1";
+        ring.style.borderColor = "#c8f04c";
+        if (!rafActive) {
+          rafActive = true;
+          requestAnimationFrame(tickCursor);
+        }
+      }
     });
 
-    document.querySelectorAll("a, button").forEach((element) => {
-      element.addEventListener("mouseenter", () => {
-        ring.style.transform = "translate(-50%,-50%) scale(1.8)";
-        ring.style.borderColor = "#c8f04c";
-      });
-      element.addEventListener("mouseleave", () => {
-        ring.style.transform = "translate(-50%,-50%) scale(1)";
+    document.addEventListener("mouseout", (event) => {
+      if (event.target.closest("a, button")) {
+        ring.dataset.hover = "0";
         ring.style.borderColor = "#0d0d0d";
-      });
+        if (!rafActive) {
+          rafActive = true;
+          requestAnimationFrame(tickCursor);
+        }
+      }
     });
   }
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry, index) => {
       if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add("visible"), index * 80);
+        setTimeout(() => entry.target.classList.add("visible"), Math.min(index, 4) * 35);
+        observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.05 });
 
   document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
 
@@ -1088,6 +901,28 @@ tailwind.config = {
   });
 
   setProjectFilter("all");
+
+  const prefetched = new Set();
+  function prefetchHref(href, asType) {
+    if (prefetched.has(href)) return;
+    prefetched.add(href);
+    const link = document.createElement("link");
+    link.rel = "prefetch";
+    if (asType) link.as = asType;
+    link.href = href;
+    document.head.appendChild(link);
+  }
+
+  cards.forEach((card) => {
+    const prefetchCard = () => {
+      const url = new URL(card.getAttribute("href"), window.location.href);
+      const slug = url.searchParams.get("slug");
+      prefetchHref("project.html", "document");
+      if (slug) prefetchHref(`assets/js/details/${encodeURIComponent(slug)}.js`, "script");
+    };
+    card.addEventListener("mouseenter", prefetchCard, { once: true, passive: true });
+    card.addEventListener("touchstart", prefetchCard, { once: true, passive: true });
+  });
 </script>
 
 </body>

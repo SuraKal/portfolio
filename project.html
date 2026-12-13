@@ -7,204 +7,42 @@
 <meta name="description" content="Detailed case study and technical breakdown of projects built by Surafel Kaleab.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="assets/css/styles.css">
 <script>
-tailwind.config = {
-  theme: {
-    extend: {
-      fontFamily: {
-        display: ["Syne", "sans-serif"],
-        mono: ["DM Mono", "monospace"],
-      },
-      colors: {
-        ink: "#0d0d0d",
-        paper: "#f5f2eb",
-        accent: "#c8f04c",
-        muted: "#6b6b6b",
-        border: "#e0ddd6",
-      },
-      keyframes: {
-        fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(24px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-      },
-      animation: {
-        "fade-up": "fadeUp 0.7s ease forwards",
-        "fade-in": "fadeIn 0.6s ease forwards",
-      },
-    },
-  },
-};
+  window.PORTFOLIO_INDEX = [{"slug":"building-management-system","title":"Building Management System","categoryLabel":"Internal System","image":"assets/images/projects/bms.webp"},{"slug":"sweatbox-apg","title":"SweatBox APG","categoryLabel":"Internal System","image":"assets/images/projects/SweatBox/Thumbnail.webp"},{"slug":"construction-management-system","title":"Construction Management System","categoryLabel":"Internal System","image":"assets/images/projects/Construction System/Thumbnail.webp"},{"slug":"restaurant-management-system","title":"Restaurant Management System","categoryLabel":"Internal System","image":"assets/images/projects/Restaurant/Thumbnail.webp"},{"slug":"dachi-distributors","title":"Dachi Distributors System","categoryLabel":"Internal System","image":"assets/images/projects/distributor.webp"},{"slug":"michot-marefiya","title":"Michot Marefiya","categoryLabel":"Internal System","image":"assets/images/projects/michotmarefiya.webp"},{"slug":"arsema-clinic","title":"Arsema Clinic Management System","categoryLabel":"Internal System","image":"assets/images/projects/placeholder.webp"},{"slug":"zappa-virtual-game","title":"Zappa Virtual Game","categoryLabel":"Internal System","image":"assets/images/projects/placeholder.webp"},{"slug":"fanos-home-care","title":"Fanos Home Care","categoryLabel":"Internal System","image":"assets/images/projects/placeholder.webp"},{"slug":"kangaroo-developments","title":"Kangaroo Developments","categoryLabel":"Client Site","image":"assets/images/projects/kangaroodevelopments.webp"},{"slug":"melat-perfume","title":"Melat Perfume","categoryLabel":"Client Site","image":"assets/images/projects/melat.webp"},{"slug":"the-amen-trading","title":"The Amen Trading","categoryLabel":"Client Site","image":"assets/images/projects/amentrading.webp"},{"slug":"nael-production","title":"Nael Production Site","categoryLabel":"Client Site","image":"assets/images/projects/naelproduction.webp"},{"slug":"ast-ecommerce","title":"AST E-Commerce","categoryLabel":"Client Site","image":"assets/images/projects/asttrading.webp"},{"slug":"dari-habesha","title":"Dari Habesha","categoryLabel":"Client Site","image":"assets/images/projects/darihabesha.webp"},{"slug":"neqdem-newsletter","title":"Neqdem Newsletter","categoryLabel":"CMS","image":"assets/images/projects/neqedem.webp"},{"slug":"sole-safe","title":"Sole Safe","categoryLabel":"CMS","image":"assets/images/projects/solesafe.webp"},{"slug":"tboss","title":"Tboss","categoryLabel":"CMS","image":"assets/images/projects/tboss.webp"}];
+
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var list = window.PORTFOLIO_INDEX;
+    var requestedSlug = params.get("slug");
+    var target = requestedSlug
+      ? list.find(function (item) { return item.slug === requestedSlug; })
+      : list[0];
+
+    window.__PORTFOLIO_TARGET__ = target || null;
+
+    if (target) {
+      if (target.image) {
+        var preload = document.createElement("link");
+        preload.rel = "preload";
+        preload.as = "image";
+        preload.href = target.image;
+        document.head.appendChild(preload);
+      }
+      window.__DETAIL_READY__ = new Promise(function (resolve, reject) {
+        var script = document.createElement("script");
+        script.src = "assets/js/details/" + encodeURIComponent(target.slug) + ".js";
+        script.onload = function () { resolve(window.PORTFOLIO_DETAIL || null); };
+        script.onerror = function () { reject(new Error("Detail script load error")); };
+        document.head.appendChild(script);
+      });
+    } else {
+      window.__DETAIL_READY__ = Promise.resolve(null);
+    }
+  })();
 </script>
-<style>
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: #f5f2eb;
-    color: #0d0d0d;
-    font-family: "Syne", sans-serif;
-    cursor: none;
-  }
-
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.45;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  }
-
-  .cursor {
-    position: fixed;
-    width: 10px;
-    height: 10px;
-    background: #c8f04c;
-    border-radius: 999px;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    mix-blend-mode: multiply;
-  }
-
-  .cursor-ring {
-    position: fixed;
-    width: 36px;
-    height: 36px;
-    border: 1.5px solid #0d0d0d;
-    border-radius: 999px;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .section-label {
-    font-family: "DM Mono", monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #6b6b6b;
-  }
-
-  .nav-link {
-    position: relative;
-    font-family: "DM Mono", monospace;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 1px;
-    background: #c8f04c;
-    transition: width 0.3s;
-  }
-
-  .nav-link:hover::after { width: 100%; }
-
-  .detail-title {
-    font-size: clamp(38px, 6vw, 76px);
-    font-weight: 800;
-    line-height: 0.96;
-    letter-spacing: -0.03em;
-  }
-
-  .big-num {
-    font-size: clamp(80px, 14vw, 150px);
-    font-weight: 800;
-    color: transparent;
-    -webkit-text-stroke: 1px #e0ddd6;
-    line-height: 1;
-    pointer-events: none;
-  }
-
-  .big-num-dark {
-    -webkit-text-stroke: 1px rgba(245, 242, 235, 0.12);
-  }
-
-  .skill-pill {
-    transition: all 0.2s;
-  }
-
-  .skill-pill:hover {
-    background: #c8f04c;
-    color: #0d0d0d;
-    border-color: #c8f04c;
-    transform: translateY(-2px);
-  }
-
-  .feature-card {
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    border: 1px solid rgba(224, 221, 214, 0.14);
-  }
-
-  .feature-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(200, 240, 76, 0.6);
-  }
-
-  .walkthrough-tab {
-    transition: all 0.2s ease;
-    border: 1px solid #e0ddd6;
-    color: #6b6b6b;
-    background: #f5f2eb;
-  }
-
-  .walkthrough-tab:hover {
-    border-color: #0d0d0d;
-    color: #0d0d0d;
-  }
-
-  .walkthrough-tab.is-active {
-    background: #0d0d0d;
-    border-color: #0d0d0d;
-    color: #c8f04c;
-  }
-
-  .screen-card {
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .screen-card:hover {
-    transform: translateY(-4px);
-    border-color: #c8f04c;
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.14);
-  }
-
-  .screen-hidden {
-    display: none !important;
-  }
-
-  [data-reveal] {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-
-  [data-reveal].visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @media (max-width: 767px) {
-    body { cursor: auto; }
-    .cursor, .cursor-ring { display: none; }
-  }
-</style>
 </head>
 <body>
 
@@ -262,7 +100,6 @@ tailwind.config = {
   </div>
 </footer>
 
-<script src="assets/js/projects-data.js"></script>
 <script>
   function escapeHtml(value) {
     return String(value ?? "")
@@ -292,16 +129,16 @@ tailwind.config = {
     `;
   }
 
-  function renderProject(root, project, index, allProjects) {
+  function renderProject(root, project, index, allIndex) {
     document.title = `${project.title} - Surafel Kaleab`;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute("content", project.subtitle);
     }
 
-    const prevProject = allProjects[(index - 1 + allProjects.length) % allProjects.length];
-    const nextProject = allProjects[(index + 1) % allProjects.length];
-    const isPlaceholder = project.image && project.image.includes("placeholder.jpg");
+    const prevProject = allIndex[(index - 1 + allIndex.length) % allIndex.length];
+    const nextProject = allIndex[(index + 1) % allIndex.length];
+    const isPlaceholder = project.image && project.image.includes("placeholder.");
     const dossierLabel = project.hasDossier ? "Verified Dossier" : "Project Case Study";
 
     const ctaHtml = project.liveUrl
@@ -399,7 +236,7 @@ tailwind.config = {
       .join("");
 
     let walkthroughSectionHtml = "";
-    const defaultWalkthroughSummary = `Showing all ${project.gallery?.length || 0} annotated screens across ${galleryCategories.map((c) => c.label).join(", ")}.`;
+    const defaultWalkthroughSummary = `Showing ${Math.min(4, project.gallery?.length || 0)} of ${project.gallery?.length || 0} annotated screens across ${galleryCategories.map((c) => c.label).join(", ")}. Select a category or expand all screens below.`;
     if (hasGallery) {
       const categoryButtonsHtml = [
         `<button type="button" class="walkthrough-tab is-active px-4 py-2 text-xs font-mono uppercase tracking-widest rounded-full" data-gallery-tab="all" aria-pressed="true">All Screens (${project.gallery.length})</button>`,
@@ -408,52 +245,6 @@ tailwind.config = {
           return `<button type="button" class="walkthrough-tab px-4 py-2 text-xs font-mono uppercase tracking-widest rounded-full" data-gallery-tab="${escapeHtml(cat.id)}" aria-pressed="false">${escapeHtml(cat.label)} (${count})</button>`;
         })
       ].join("");
-
-      const screenCardsHtml = project.gallery
-        .map((shot, idx) => {
-          const catLabel = categoryMap[shot.category]?.label || shot.category;
-          const highlightsHtml = (shot.highlights || [])
-            .map(
-              (hl) =>
-                `<span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-sm bg-white/5 border border-white/10 text-accent/85">${escapeHtml(hl)}</span>`
-            )
-            .join("");
-
-          return `
-            <article class="screen-card bg-ink text-paper rounded-xl overflow-hidden border border-ink/15 flex flex-col" data-gallery-card data-gallery-category="${escapeHtml(shot.category)}" data-reveal>
-              <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">${String(idx + 1).padStart(2, "0")}</span>
-                  <span class="text-white/20">/</span>
-                  <span class="section-label text-paper/55 truncate">${escapeHtml(catLabel)}</span>
-                </div>
-                <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-accent/15 text-accent border border-accent/30 shrink-0">${escapeHtml(shot.role)}</span>
-              </div>
-
-              <button type="button" class="relative group w-full aspect-[16/10] bg-white/[0.03] border-b border-white/10 overflow-hidden text-left focus:outline-none" data-gallery-open="${idx}" aria-label="Inspect ${escapeHtml(shot.title)}">
-                <img
-                  src="${escapeHtml(shot.image)}"
-                  alt="${escapeHtml(shot.title)} screenshot"
-                  class="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.02]"
-                  loading="lazy"
-                  onerror="this.src='assets/images/projects/placeholder.jpg';"
-                >
-                <span class="absolute bottom-3 right-3 px-3 py-1.5 rounded-sm bg-ink/90 border border-accent/40 text-accent font-mono text-[10px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
-                  Inspect Screen &nearr;
-                </span>
-              </button>
-
-              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div>
-                  <h3 class="text-xl font-display font-700 text-paper mb-2.5">${escapeHtml(shot.title)}</h3>
-                  <p class="font-mono text-xs md:text-[13px] text-paper/65 leading-relaxed">${escapeHtml(shot.caption)}</p>
-                </div>
-                ${highlightsHtml ? `<div class="pt-4 border-t border-white/10 flex flex-wrap gap-2">${highlightsHtml}</div>` : ""}
-              </div>
-            </article>
-          `;
-        })
-        .join("");
 
       walkthroughSectionHtml = `
         <section id="walkthrough" class="px-8 md:px-16 py-24 max-w-7xl mx-auto w-full">
@@ -478,9 +269,8 @@ tailwind.config = {
             ${escapeHtml(defaultWalkthroughSummary)}
           </div>
 
-          <div class="grid lg:grid-cols-2 gap-6">
-            ${screenCardsHtml}
-          </div>
+          <div id="walkthroughGrid" class="grid lg:grid-cols-2 gap-6"></div>
+          <div id="walkthroughActions" class="mt-10 flex justify-center"></div>
         </section>
       `;
     }
@@ -616,7 +406,7 @@ tailwind.config = {
         <div class="absolute bottom-12 left-1/4 w-44 h-44 rounded-full bg-accent opacity-10 blur-2xl pointer-events-none"></div>
 
         <div class="relative z-10 max-w-7xl mx-auto">
-          <div class="flex flex-wrap items-center justify-between gap-4 mb-10 animate-fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
             <a href="index.html#projects" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-ink hover:text-muted transition-colors border-b border-ink pb-1">
               &larr; Back to Projects
             </a>
@@ -629,8 +419,8 @@ tailwind.config = {
           </div>
 
           <div class="grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-12 items-center">
-            <div class="animate-fade-up">
-              <div class="section-label mb-4">[ Project ${String(index + 1).padStart(2, "0")} / ${String(allProjects.length).padStart(2, "0")} ]</div>
+            <div>
+              <div class="section-label mb-4">[ Project ${String(index + 1).padStart(2, "0")} / ${String(allIndex.length).padStart(2, "0")} ]</div>
               <h1 class="detail-title font-display text-ink mb-6">${escapeHtml(project.title)}</h1>
               <p class="font-mono text-sm md:text-base text-muted leading-relaxed max-w-2xl mb-8">
                 ${escapeHtml(project.subtitle)}
@@ -643,7 +433,7 @@ tailwind.config = {
               </div>
             </div>
 
-            <div class="animate-fade-up" style="animation-delay:0.12s;">
+            <div>
               <div class="bg-ink rounded-xl p-4 md:p-5 border border-ink/15 shadow-2xl">
                 <div class="flex items-center justify-between mb-3 px-1">
                   <div class="flex items-center gap-1.5">
@@ -660,7 +450,9 @@ tailwind.config = {
                     src="${escapeHtml(project.image)}"
                     alt="${escapeHtml(project.title)} preview"
                     class="w-full h-full object-contain rounded"
-                    onerror="this.src='assets/images/projects/placeholder.jpg';"
+                    fetchpriority="high"
+                    decoding="async"
+                    onerror="this.src='assets/images/projects/placeholder.webp';"
                   >
                 </div>
               </div>
@@ -751,10 +543,95 @@ tailwind.config = {
   }
 
   function initGalleryWalkthrough(project, categoryMap) {
+    const INITIAL_LIMIT = 4;
     const galleryTabs = Array.from(document.querySelectorAll("[data-gallery-tab]"));
-    const galleryCards = Array.from(document.querySelectorAll("[data-gallery-card]"));
+    const gridEl = document.getElementById("walkthroughGrid");
+    const actionsEl = document.getElementById("walkthroughActions");
     const summaryEl = document.getElementById("walkthroughSummary");
-    const defaultSummary = `Showing all ${project.gallery.length} annotated screens across ${project.galleryCategories.map((c) => c.label).join(", ")}.`;
+    let activeFilter = "all";
+    let showAllMode = false;
+
+    function buildCardHtml(shot, idx) {
+      const catLabel = categoryMap[shot.category]?.label || shot.category;
+      const highlightsHtml = (shot.highlights || [])
+        .map(
+          (hl) =>
+            `<span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-sm bg-white/5 border border-white/10 text-accent/85">${escapeHtml(hl)}</span>`
+        )
+        .join("");
+
+      return `
+        <article class="screen-card bg-ink text-paper rounded-xl overflow-hidden border border-ink/15 flex flex-col">
+          <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">${String(idx + 1).padStart(2, "0")}</span>
+              <span class="text-white/20">/</span>
+              <span class="section-label text-paper/55 truncate">${escapeHtml(catLabel)}</span>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-accent/15 text-accent border border-accent/30 shrink-0">${escapeHtml(shot.role)}</span>
+          </div>
+
+          <button type="button" class="relative group w-full aspect-[16/10] bg-white/[0.03] border-b border-white/10 overflow-hidden text-left focus:outline-none" data-gallery-open="${idx}" aria-label="Inspect ${escapeHtml(shot.title)}">
+            <img
+              src="${escapeHtml(shot.image)}"
+              alt="${escapeHtml(shot.title)} screenshot"
+              class="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.02]"
+              loading="lazy"
+              decoding="async"
+              onerror="this.src='assets/images/projects/placeholder.webp';"
+            >
+            <span class="absolute bottom-3 right-3 px-3 py-1.5 rounded-sm bg-ink/90 border border-accent/40 text-accent font-mono text-[10px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+              Inspect Screen &nearr;
+            </span>
+          </button>
+
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="text-xl font-display font-700 text-paper mb-2.5">${escapeHtml(shot.title)}</h3>
+              <p class="font-mono text-xs md:text-[13px] text-paper/65 leading-relaxed">${escapeHtml(shot.caption)}</p>
+            </div>
+            ${highlightsHtml ? `<div class="pt-4 border-t border-white/10 flex flex-wrap gap-2">${highlightsHtml}</div>` : ""}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderGrid(filter, expandAll) {
+      activeFilter = filter;
+      showAllMode = expandAll;
+
+      const indexed = project.gallery
+        .map((shot, idx) => ({ shot, idx }))
+        .filter((entry) => filter === "all" || entry.shot.category === filter);
+
+      const visibleEntries = (filter === "all" && !expandAll && indexed.length > INITIAL_LIMIT)
+        ? indexed.slice(0, INITIAL_LIMIT)
+        : indexed;
+
+      if (gridEl) {
+        gridEl.innerHTML = visibleEntries.map((entry) => buildCardHtml(entry.shot, entry.idx)).join("");
+      }
+
+      if (actionsEl) {
+        if (filter === "all" && !expandAll && indexed.length > INITIAL_LIMIT) {
+          const remaining = indexed.length - INITIAL_LIMIT;
+          actionsEl.innerHTML = `<button type="button" id="walkthroughShowAll" class="bg-ink text-paper px-7 py-3.5 text-xs font-mono uppercase tracking-widest hover:bg-accent hover:text-ink transition-all duration-300 rounded-sm">Show All ${indexed.length} Screens (${remaining} more)</button>`;
+          document.getElementById("walkthroughShowAll").addEventListener("click", () => renderGrid("all", true));
+        } else {
+          actionsEl.innerHTML = "";
+        }
+      }
+
+      if (summaryEl) {
+        if (filter === "all") {
+          summaryEl.textContent = (!expandAll && indexed.length > INITIAL_LIMIT)
+            ? `Showing ${visibleEntries.length} of ${indexed.length} annotated screens across ${project.galleryCategories.map((c) => c.label).join(", ")}. Select a category or expand all screens below.`
+            : `Showing all ${indexed.length} annotated screens across ${project.galleryCategories.map((c) => c.label).join(", ")}.`;
+        } else {
+          summaryEl.textContent = `${categoryMap[filter]?.label || filter}: ${categoryMap[filter]?.summary || ""}`;
+        }
+      }
+    }
 
     galleryTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
@@ -764,19 +641,18 @@ tailwind.config = {
           btn.classList.toggle("is-active", active);
           btn.setAttribute("aria-pressed", active ? "true" : "false");
         });
-
-        galleryCards.forEach((card) => {
-          const show = filter === "all" || card.dataset.galleryCategory === filter;
-          card.classList.toggle("screen-hidden", !show);
-        });
-
-        if (summaryEl) {
-          summaryEl.textContent = filter === "all"
-            ? defaultSummary
-            : `${categoryMap[filter]?.label || filter}: ${categoryMap[filter]?.summary || ""}`;
-        }
+        renderGrid(filter, filter !== "all");
       });
     });
+
+    if (gridEl) {
+      gridEl.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-gallery-open]");
+        if (btn) showSlide(Number(btn.dataset.galleryOpen));
+      });
+    }
+
+    renderGrid("all", false);
 
     const modal = document.createElement("div");
     modal.id = "screenLightbox";
@@ -799,7 +675,7 @@ tailwind.config = {
         </div>
         <div class="flex-1 overflow-y-auto p-5 md:p-6 grid lg:grid-cols-[1.35fr_0.65fr] gap-6 items-start">
           <div class="bg-white/[0.03] border border-white/10 rounded-lg p-2 flex items-center justify-center">
-            <img id="lbImage" src="" alt="" class="w-full max-h-[65vh] object-contain rounded">
+            <img id="lbImage" src="" alt="" class="w-full max-h-[65vh] object-contain rounded" decoding="async">
           </div>
           <div class="space-y-4">
             <h3 id="lbTitle" class="text-2xl font-display font-800 text-paper leading-tight"></h3>
@@ -843,12 +719,6 @@ tailwind.config = {
       document.body.style.overflow = "";
     }
 
-    document.querySelectorAll("[data-gallery-open]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        showSlide(Number(btn.dataset.galleryOpen));
-      });
-    });
-
     document.getElementById("lbPrev").addEventListener("click", () => showSlide(currentIndex - 1));
     document.getElementById("lbNext").addEventListener("click", () => showSlide(currentIndex + 1));
     document.getElementById("lbClose").addEventListener("click", closeModal);
@@ -864,61 +734,88 @@ tailwind.config = {
     });
   }
 
-  const params = new URLSearchParams(window.location.search);
-  const slugParam = params.get("slug");
-  const projects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
+  const indexList = Array.isArray(window.PORTFOLIO_INDEX) ? window.PORTFOLIO_INDEX : [];
+  const targetMeta = window.__PORTFOLIO_TARGET__;
   const root = document.getElementById("projectRoot");
 
-  if (!projects.length) {
-    renderNotFound(root);
-  } else if (!slugParam) {
-    renderProject(root, projects[0], 0, projects);
-  } else {
-    const matchedIndex = projects.findIndex((item) => item.slug === slugParam);
-    if (matchedIndex === -1) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add("visible"), Math.min(index, 4) * 35);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05 });
+
+  (window.__DETAIL_READY__ || Promise.resolve(null))
+    .then((projectDetail) => {
+      if (!targetMeta || !projectDetail || projectDetail.slug !== targetMeta.slug) {
+        renderNotFound(root);
+      } else {
+        const matchedIndex = indexList.findIndex((item) => item.slug === targetMeta.slug);
+        renderProject(root, projectDetail, matchedIndex === -1 ? 0 : matchedIndex, indexList);
+      }
+    })
+    .catch(() => {
       renderNotFound(root);
-    } else {
-      renderProject(root, projects[matchedIndex], matchedIndex, projects);
-    }
-  }
+    })
+    .finally(() => {
+      document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+    });
 
   const cursor = document.getElementById("cursor");
   const ring = document.getElementById("cursorRing");
 
   if (cursor && ring && window.matchMedia("(min-width: 768px)").matches) {
+    let mouseX = -100;
+    let mouseY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let rafActive = false;
+
+    function tickCursor() {
+      ringX += (mouseX - ringX) * 0.25;
+      ringY += (mouseY - ringY) * 0.25;
+      cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%) scale(${ring.dataset.hover === "1" ? 1.8 : 1})`;
+      if (Math.abs(mouseX - ringX) > 0.3 || Math.abs(mouseY - ringY) > 0.3) {
+        requestAnimationFrame(tickCursor);
+      } else {
+        rafActive = false;
+      }
+    }
+
     document.addEventListener("mousemove", (event) => {
-      cursor.style.left = event.clientX + "px";
-      cursor.style.top = event.clientY + "px";
-      setTimeout(() => {
-        ring.style.left = event.clientX + "px";
-        ring.style.top = event.clientY + "px";
-      }, 60);
-    });
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+      if (!rafActive) {
+        rafActive = true;
+        requestAnimationFrame(tickCursor);
+      }
+    }, { passive: true });
 
     document.addEventListener("mouseover", (event) => {
       if (event.target.closest("a, button")) {
-        ring.style.transform = "translate(-50%,-50%) scale(1.8)";
+        ring.dataset.hover = "1";
         ring.style.borderColor = "#c8f04c";
+        if (!rafActive) {
+          rafActive = true;
+          requestAnimationFrame(tickCursor);
+        }
       }
     });
 
     document.addEventListener("mouseout", (event) => {
       if (event.target.closest("a, button")) {
-        ring.style.transform = "translate(-50%,-50%) scale(1)";
+        ring.dataset.hover = "0";
         ring.style.borderColor = "#0d0d0d";
+        if (!rafActive) {
+          rafActive = true;
+          requestAnimationFrame(tickCursor);
+        }
       }
     });
   }
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, index) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add("visible"), index * 80);
-      }
-    });
-  }, { threshold: 0.08 });
-
-  document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
 </script>
 
 </body>
