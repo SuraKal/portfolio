@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Detail - Surafel Kaleab</title>
+<meta name="description" content="Detailed case study and technical breakdown of projects built by Surafel Kaleab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ["Syne", "sans-serif"],
+        mono: ["DM Mono", "monospace"],
+      },
+      colors: {
+        ink: "#0d0d0d",
+        paper: "#f5f2eb",
+        accent: "#c8f04c",
+        muted: "#6b6b6b",
+        border: "#e0ddd6",
+      },
+      keyframes: {
+        fadeUp: {
+          "0%": { opacity: "0", transform: "translateY(24px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        fadeIn: {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+      },
+      animation: {
+        "fade-up": "fadeUp 0.7s ease forwards",
+        "fade-in": "fadeIn 0.6s ease forwards",
+      },
+    },
+  },
+};
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #f5f2eb;
+    color: #0d0d0d;
+    font-family: "Syne", sans-serif;
+    cursor: none;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.45;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  .cursor {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: #c8f04c;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: multiply;
+  }
+
+  .cursor-ring {
+    position: fixed;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid #0d0d0d;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .section-label {
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #6b6b6b;
+  }
+
+  .nav-link {
+    position: relative;
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #c8f04c;
+    transition: width 0.3s;
+  }
+
+  .nav-link:hover::after { width: 100%; }
+
+  .detail-title {
+    font-size: clamp(38px, 6vw, 76px);
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+  }
+
+  .big-num {
+    font-size: clamp(80px, 14vw, 150px);
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 1px #e0ddd6;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .big-num-dark {
+    -webkit-text-stroke: 1px rgba(245, 242, 235, 0.12);
+  }
+
+  .skill-pill {
+    transition: all 0.2s;
+  }
+
+  .skill-pill:hover {
+    background: #c8f04c;
+    color: #0d0d0d;
+    border-color: #c8f04c;
+    transform: translateY(-2px);
+  }
+
+  .feature-card {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(224, 221, 214, 0.14);
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200, 240, 76, 0.6);
+  }
+
+  .walkthrough-tab {
+    transition: all 0.2s ease;
+    border: 1px solid #e0ddd6;
+    color: #6b6b6b;
+    background: #f5f2eb;
+  }
+
+  .walkthrough-tab:hover {
+    border-color: #0d0d0d;
+    color: #0d0d0d;
+  }
+
+  .walkthrough-tab.is-active {
+    background: #0d0d0d;
+    border-color: #0d0d0d;
+    color: #c8f04c;
+  }
+
+  .screen-card {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .screen-card:hover {
+    transform: translateY(-4px);
+    border-color: #c8f04c;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.14);
+  }
+
+  .screen-hidden {
+    display: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  [data-reveal].visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 767px) {
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-5 bg-paper/80 backdrop-blur-md border-b border-border">
+  <a href="index.html#hero" class="font-display font-800 text-sm tracking-widest uppercase">SK<span class="text-accent">.</span></a>
+  <div class="hidden md:flex items-center gap-8">
+    <a href="index.html#about" class="nav-link text-ink">About</a>
+    <a href="index.html#experience" class="nav-link text-ink">Experience</a>
+    <a href="index.html#projects" class="nav-link text-ink">Projects</a>
+    <a href="index.html#contact" class="nav-link text-ink">Contact</a>
+  </div>
+  <div class="flex items-center gap-3">
+    <a href="index.html#projects" class="md:hidden font-mono text-xs uppercase tracking-widest text-ink border-b border-ink pb-0.5">
+      &larr; Projects
+    </a>
+    <a href="mailto:surafelkaleab68@gmail.com" class="hidden md:flex items-center gap-2 bg-ink text-paper px-4 py-2 text-xs font-mono tracking-widest uppercase hover:bg-accent hover:text-ink transition-all duration-300">
+      Let&apos;s Talk
+    </a>
+  </div>
+</nav>
+
+<main id="projectRoot" class="relative z-10"></main>
+
+<section class="px-8 md:px-16 py-20 bg-ink text-paper border-t border-white/10 relative z-10">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-8" data-reveal>
+    <div>
+      <div class="section-label text-paper/40 mb-3">[ Next Step ]</div>
+      <h2 class="text-3xl md:text-5xl font-display font-800 leading-none">
+        Need something <span class="text-accent">similar?</span>
+      </h2>
+      <p class="mt-4 max-w-md font-mono text-sm text-paper/55 leading-relaxed">
+        Available for full-stack product builds, internal operations platforms, and custom web applications.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-4">
+      <a href="mailto:surafelkaleab68@gmail.com" class="bg-accent text-ink font-display font-700 px-7 py-4 text-xs uppercase tracking-widest hover:bg-paper transition-all duration-300 rounded-sm">
+        surafelkaleab68@gmail.com
+      </a>
+      <a href="index.html#projects" class="border border-paper/30 text-paper font-mono text-xs px-7 py-4 uppercase tracking-widest hover:border-accent hover:text-accent transition-all duration-300 rounded-sm">
+        All Projects
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-ink border-t border-white/10 px-8 py-6 flex flex-col sm:flex-row items-center justify-between relative z-10">
+  <span class="font-display font-800 text-paper text-sm tracking-widest">SK<span class="text-accent">.</span></span>
+  <div class="flex items-center gap-6 mt-2 sm:mt-0">
+    <a href="https://linkedin.com/in/surafel-kaleab" target="_blank" rel="noreferrer" class="font-mono text-paper/30 text-xs hover:text-accent transition-colors">LinkedIn</a>
+    <a href="https://github.com/SuraKal" target="_blank" rel="noreferrer" class="font-mono text-paper/30 text-xs hover:text-accent transition-colors">GitHub</a>
+    <span class="font-mono text-paper/30 text-xs">&copy; 2026 Surafel Kaleab</span>
+  </div>
+</footer>
+
+<script src="assets/js/projects-data.js"></script>
+<script>
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function renderNotFound(root) {
+    document.title = "Project Not Found - Surafel Kaleab";
+    root.innerHTML = `
+      <section class="relative min-h-[75vh] flex items-center px-8 md:px-16 pt-32 pb-20 overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.04]" style="background-image: linear-gradient(#0d0d0d 1px, transparent 1px), linear-gradient(90deg, #0d0d0d 1px, transparent 1px); background-size: 60px 60px;"></div>
+        <div class="relative z-10 max-w-4xl mx-auto w-full">
+          <div class="section-label mb-4">[ 404 - Project Not Found ]</div>
+          <h1 class="detail-title font-display text-ink mb-6">Project not found.</h1>
+          <p class="font-mono text-sm text-muted max-w-lg mb-8 leading-relaxed">
+            The requested project slug does not match any entry in the portfolio catalog. Browse all projects from the main showcase.
+          </p>
+          <a href="index.html#projects" class="inline-flex items-center gap-2 bg-ink text-paper px-6 py-3.5 text-xs font-mono uppercase tracking-widest hover:bg-accent hover:text-ink transition-all duration-300">
+            &larr; Back to Projects
+          </a>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderProject(root, project, index, allProjects) {
+    document.title = `${project.title} - Surafel Kaleab`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute("content", project.subtitle);
+    }
+
+    const prevProject = allProjects[(index - 1 + allProjects.length) % allProjects.length];
+    const nextProject = allProjects[(index + 1) % allProjects.length];
+    const isPlaceholder = project.image && project.image.includes("placeholder.jpg");
+    const dossierLabel = project.hasDossier ? "Verified Dossier" : "Project Case Study";
+
+    const ctaHtml = project.liveUrl
+      ? `
+        <a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 bg-ink text-paper px-6 py-3.5 text-xs font-mono uppercase tracking-widest hover:bg-accent hover:text-ink transition-all duration-300 rounded-sm">
+          Visit Live Platform <span class="text-sm leading-none">&nearr;</span>
+        </a>
+      `
+      : `
+        <span class="inline-flex items-center gap-2 border border-ink/25 bg-ink/5 text-ink px-5 py-3.5 text-xs font-mono uppercase tracking-widest rounded-sm">
+          ${escapeHtml(project.status)}
+        </span>
+      `;
+
+    const metricsHtml = project.metrics
+      .map(
+        (metric) => `
+          <div class="border-l border-white/15 pl-4 md:pl-5">
+            <div class="text-2xl md:text-3xl font-display font-800 text-accent">${escapeHtml(metric.value)}</div>
+            <div class="section-label text-paper/55 mt-1">${escapeHtml(metric.label)}</div>
+          </div>
+        `
+      )
+      .join("");
+
+    const featuresHtml = project.features
+      .map(
+        (feature, idx) => `
+          <article class="feature-card bg-white/5 rounded-lg p-6 md:p-7 flex flex-col justify-between" data-reveal>
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">${String(idx + 1).padStart(2, "0")}</span>
+                <span class="w-2 h-2 rounded-full bg-accent/60"></span>
+              </div>
+              <h3 class="text-lg md:text-xl font-display font-700 text-paper mb-3">${escapeHtml(feature.title)}</h3>
+              <p class="font-mono text-sm text-paper/60 leading-relaxed">${escapeHtml(feature.description)}</p>
+            </div>
+          </article>
+        `
+      )
+      .join("");
+
+    const hasGallery = Array.isArray(project.gallery) && project.gallery.length > 0;
+    const galleryCategories = Array.isArray(project.galleryCategories) ? project.galleryCategories : [];
+    const categoryMap = Object.fromEntries(galleryCategories.map((cat) => [cat.id, cat]));
+
+    const archIsDark = hasGallery;
+    const architectureHtml = project.architecture
+      .map(
+        (group) => `
+          <div class="border ${archIsDark ? "border-white/10 bg-white/5" : "border-border bg-paper"} rounded-lg p-6 md:p-7" data-reveal>
+            <div class="section-label ${archIsDark ? "text-paper/45" : ""} mb-4">[ ${escapeHtml(group.layer)} ]</div>
+            <ul class="space-y-3 font-mono text-sm ${archIsDark ? "text-paper/75" : "text-ink/80"}">
+              ${group.items
+                .map(
+                  (item) => `
+                    <li class="flex items-start gap-3">
+                      <span class="text-ink bg-accent px-1.5 py-0.5 text-[10px] font-bold rounded-sm mt-0.5">+</span>
+                      <span class="leading-relaxed">${escapeHtml(item)}</span>
+                    </li>
+                  `
+                )
+                .join("")}
+            </ul>
+          </div>
+        `
+      )
+      .join("");
+
+    const stackHtml = project.stack
+      .map(
+        (tech) =>
+          `<span class="skill-pill font-mono text-xs md:text-sm border ${archIsDark ? "border-white/20 text-paper/85" : "border-border text-ink"} px-4 py-2 rounded-sm cursor-default">${escapeHtml(tech)}</span>`
+      )
+      .join("");
+
+    const archGridClass =
+      project.architecture.length === 1
+        ? "grid-cols-1"
+        : project.architecture.length === 2
+          ? "grid-cols-1 md:grid-cols-2"
+          : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
+
+    const contribIsLight = hasGallery;
+    const contributionsHtml = project.contributions
+      .map(
+        (item, idx) => `
+          <div class="border-t ${contribIsLight ? "border-border" : "border-white/10"} py-7 grid md:grid-cols-[90px_280px_1fr] gap-4 md:gap-8 items-start" data-reveal>
+            <div class="font-mono text-xs uppercase tracking-[0.2em] ${contribIsLight ? "text-ink bg-accent inline-block w-fit px-2 py-0.5 rounded-sm font-medium" : "text-accent"}">0${idx + 1}</div>
+            <h3 class="text-lg font-display font-700 ${contribIsLight ? "text-ink" : "text-paper"}">${escapeHtml(item.title)}</h3>
+            <p class="font-mono text-sm ${contribIsLight ? "text-muted" : "text-paper/60"} leading-relaxed">${escapeHtml(item.detail)}</p>
+          </div>
+        `
+      )
+      .join("");
+
+    let walkthroughSectionHtml = "";
+    const defaultWalkthroughSummary = `Showing all ${project.gallery?.length || 0} annotated screens across ${galleryCategories.map((c) => c.label).join(", ")}.`;
+    if (hasGallery) {
+      const categoryButtonsHtml = [
+        `<button type="button" class="walkthrough-tab is-active px-4 py-2 text-xs font-mono uppercase tracking-widest rounded-full" data-gallery-tab="all" aria-pressed="true">All Screens (${project.gallery.length})</button>`,
+        ...galleryCategories.map((cat) => {
+          const count = project.gallery.filter((item) => item.category === cat.id).length;
+          return `<button type="button" class="walkthrough-tab px-4 py-2 text-xs font-mono uppercase tracking-widest rounded-full" data-gallery-tab="${escapeHtml(cat.id)}" aria-pressed="false">${escapeHtml(cat.label)} (${count})</button>`;
+        })
+      ].join("");
+
+      const screenCardsHtml = project.gallery
+        .map((shot, idx) => {
+          const catLabel = categoryMap[shot.category]?.label || shot.category;
+          const highlightsHtml = (shot.highlights || [])
+            .map(
+              (hl) =>
+                `<span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-sm bg-white/5 border border-white/10 text-accent/85">${escapeHtml(hl)}</span>`
+            )
+            .join("");
+
+          return `
+            <article class="screen-card bg-ink text-paper rounded-xl overflow-hidden border border-ink/15 flex flex-col" data-gallery-card data-gallery-category="${escapeHtml(shot.category)}" data-reveal>
+              <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">${String(idx + 1).padStart(2, "0")}</span>
+                  <span class="text-white/20">/</span>
+                  <span class="section-label text-paper/55 truncate">${escapeHtml(catLabel)}</span>
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-accent/15 text-accent border border-accent/30 shrink-0">${escapeHtml(shot.role)}</span>
+              </div>
+
+              <button type="button" class="relative group w-full aspect-[16/10] bg-white/[0.03] border-b border-white/10 overflow-hidden text-left focus:outline-none" data-gallery-open="${idx}" aria-label="Inspect ${escapeHtml(shot.title)}">
+                <img
+                  src="${escapeHtml(shot.image)}"
+                  alt="${escapeHtml(shot.title)} screenshot"
+                  class="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.02]"
+                  loading="lazy"
+                  onerror="this.src='assets/images/projects/placeholder.jpg';"
+                >
+                <span class="absolute bottom-3 right-3 px-3 py-1.5 rounded-sm bg-ink/90 border border-accent/40 text-accent font-mono text-[10px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+                  Inspect Screen &nearr;
+                </span>
+              </button>
+
+              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <h3 class="text-xl font-display font-700 text-paper mb-2.5">${escapeHtml(shot.title)}</h3>
+                  <p class="font-mono text-xs md:text-[13px] text-paper/65 leading-relaxed">${escapeHtml(shot.caption)}</p>
+                </div>
+                ${highlightsHtml ? `<div class="pt-4 border-t border-white/10 flex flex-wrap gap-2">${highlightsHtml}</div>` : ""}
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      walkthroughSectionHtml = `
+        <section id="walkthrough" class="px-8 md:px-16 py-24 max-w-7xl mx-auto w-full">
+          <div class="flex items-start justify-between mb-10" data-reveal>
+            <div class="max-w-2xl">
+              <div class="section-label mb-3">[ 03 - System Walkthrough ]</div>
+              <h2 class="text-4xl md:text-5xl font-display font-800 leading-none">
+                Screens &amp;<br><span class="text-muted">Role Workflows</span>
+              </h2>
+              <p class="mt-4 font-mono text-sm text-muted leading-relaxed">
+                Annotated tour across ${project.gallery.length} live production screens organized by operational role and business module. Click any screen to inspect full-resolution details.
+              </p>
+            </div>
+            <div class="big-num hidden md:block">03</div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Screen categories" data-reveal>
+            ${categoryButtonsHtml}
+          </div>
+
+          <div id="walkthroughSummary" class="mb-10 p-5 rounded-lg border-l-4 border-accent bg-ink/[0.03] font-mono text-xs md:text-sm text-ink/80 leading-relaxed" data-reveal>
+            ${escapeHtml(defaultWalkthroughSummary)}
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-6">
+            ${screenCardsHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    const archSectionNum = hasGallery ? "04" : "03";
+    const contribSectionNum = hasGallery ? "05" : "04";
+
+    const architectureSectionHtml = archIsDark
+      ? `
+        <section class="bg-ink text-paper px-8 md:px-16 py-24 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-72 h-72 rounded-full bg-accent/5 blur-3xl pointer-events-none"></div>
+          <div class="max-w-7xl mx-auto relative">
+            <div class="flex items-start justify-between mb-14" data-reveal>
+              <div>
+                <div class="section-label text-paper/40 mb-3">[ ${archSectionNum} - Engineering ]</div>
+                <h2 class="text-4xl md:text-5xl font-display font-800 leading-none">
+                  Architecture &amp;<br><span class="text-accent">Tech Stack</span>
+                </h2>
+              </div>
+              <div class="big-num big-num-dark hidden md:block">${archSectionNum}</div>
+            </div>
+
+            <div class="grid ${archGridClass} gap-6 mb-12">
+              ${architectureHtml}
+            </div>
+
+            <div class="pt-6 border-t border-white/10" data-reveal>
+              <div class="section-label text-paper/40 mb-4">Core Technologies</div>
+              <div class="flex flex-wrap gap-3">
+                ${stackHtml}
+              </div>
+            </div>
+          </div>
+        </section>
+      `
+      : `
+        <section class="px-8 md:px-16 py-24 max-w-7xl mx-auto w-full">
+          <div class="flex items-start justify-between mb-14" data-reveal>
+            <div>
+              <div class="section-label mb-3">[ ${archSectionNum} - Engineering ]</div>
+              <h2 class="text-4xl md:text-5xl font-display font-800 leading-none">
+                Architecture &amp;<br><span class="text-muted">Tech Stack</span>
+              </h2>
+            </div>
+            <div class="big-num hidden md:block">${archSectionNum}</div>
+          </div>
+
+          <div class="grid ${archGridClass} gap-6 mb-12">
+            ${architectureHtml}
+          </div>
+
+          <div class="pt-6 border-t border-border" data-reveal>
+            <div class="section-label mb-4">Core Technologies</div>
+            <div class="flex flex-wrap gap-3">
+              ${stackHtml}
+            </div>
+          </div>
+        </section>
+      `;
+
+    const prevNextHtml = `
+      <div class="grid md:grid-cols-2 gap-4" data-reveal>
+        <a href="project.html?slug=${encodeURIComponent(prevProject.slug)}" class="group border border-white/10 hover:border-accent/60 bg-white/5 rounded-lg p-6 flex items-center justify-between transition-all">
+          <div>
+            <div class="section-label text-paper/40 mb-2">&larr; Previous Project</div>
+            <div class="font-display font-700 text-lg text-paper group-hover:text-accent transition-colors">${escapeHtml(prevProject.title)}</div>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-widest text-paper/40 group-hover:text-accent">${escapeHtml(prevProject.categoryLabel)}</span>
+        </a>
+
+        <a href="project.html?slug=${encodeURIComponent(nextProject.slug)}" class="group border border-white/10 hover:border-accent/60 bg-white/5 rounded-lg p-6 flex items-center justify-between text-right transition-all">
+          <span class="font-mono text-xs uppercase tracking-widest text-paper/40 group-hover:text-accent">${escapeHtml(nextProject.categoryLabel)}</span>
+          <div>
+            <div class="section-label text-paper/40 mb-2">Next Project &rarr;</div>
+            <div class="font-display font-700 text-lg text-paper group-hover:text-accent transition-colors">${escapeHtml(nextProject.title)}</div>
+          </div>
+        </a>
+      </div>
+    `;
+
+    const contributionsSectionHtml = contribIsLight
+      ? `
+        <section class="px-8 md:px-16 py-24 max-w-7xl mx-auto w-full">
+          <div class="flex items-start justify-between mb-12" data-reveal>
+            <div>
+              <div class="section-label mb-3">[ ${contribSectionNum} - Ownership ]</div>
+              <h2 class="text-4xl md:text-5xl font-display font-800 leading-none">
+                My<br><span class="text-muted">Contributions</span>
+              </h2>
+            </div>
+            <div class="big-num hidden md:block">${contribSectionNum}</div>
+          </div>
+
+          <div class="border-b border-border">
+            ${contributionsHtml}
+          </div>
+        </section>
+
+        <section class="bg-ink text-paper px-8 md:px-16 pt-16 pb-4">
+          <div class="max-w-7xl mx-auto">
+            ${prevNextHtml}
+          </div>
+        </section>
+      `
+      : `
+        <section class="bg-ink text-paper px-8 md:px-16 py-24">
+          <div class="max-w-7xl mx-auto">
+            <div class="flex items-start justify-between mb-12" data-reveal>
+              <div>
+                <div class="section-label text-paper/40 mb-3">[ ${contribSectionNum} - Ownership ]</div>
+                <h2 class="text-4xl md:text-5xl font-display font-800 leading-none">
+                  My<br><span class="text-accent">Contributions</span>
+                </h2>
+              </div>
+              <div class="big-num big-num-dark hidden md:block">${contribSectionNum}</div>
+            </div>
+
+            <div class="border-b border-white/10">
+              ${contributionsHtml}
+            </div>
+
+            <div class="mt-16 pt-10 border-t border-white/10">
+              ${prevNextHtml}
+            </div>
+          </div>
+        </section>
+      `;
+
+    root.innerHTML = `
+      <section class="relative px-8 md:px-16 pt-32 pb-16 overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.04]" style="background-image: linear-gradient(#0d0d0d 1px, transparent 1px), linear-gradient(90deg, #0d0d0d 1px, transparent 1px); background-size: 60px 60px;"></div>
+        <div class="absolute top-24 right-16 w-72 h-72 rounded-full bg-accent opacity-20 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-12 left-1/4 w-44 h-44 rounded-full bg-accent opacity-10 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-10 animate-fade-in">
+            <a href="index.html#projects" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-ink hover:text-muted transition-colors border-b border-ink pb-1">
+              &larr; Back to Projects
+            </a>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="section-label border border-border px-3 py-1.5 rounded-full bg-paper">${escapeHtml(project.categoryLabel)}</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] px-3 py-1.5 rounded-full ${project.hasDossier ? "bg-accent text-ink font-medium" : "bg-ink text-paper"}">
+                ${escapeHtml(dossierLabel)}
+              </span>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-12 items-center">
+            <div class="animate-fade-up">
+              <div class="section-label mb-4">[ Project ${String(index + 1).padStart(2, "0")} / ${String(allProjects.length).padStart(2, "0")} ]</div>
+              <h1 class="detail-title font-display text-ink mb-6">${escapeHtml(project.title)}</h1>
+              <p class="font-mono text-sm md:text-base text-muted leading-relaxed max-w-2xl mb-8">
+                ${escapeHtml(project.subtitle)}
+              </p>
+              <div class="flex flex-wrap items-center gap-4">
+                ${ctaHtml}
+                <a href="mailto:surafelkaleab68@gmail.com?subject=${encodeURIComponent("Inquiry about " + project.title)}" class="inline-flex items-center gap-2 border border-ink/30 text-ink px-6 py-3.5 text-xs font-mono uppercase tracking-widest hover:border-ink hover:bg-ink/5 transition-all duration-300 rounded-sm">
+                  Discuss Similar Build
+                </a>
+              </div>
+            </div>
+
+            <div class="animate-fade-up" style="animation-delay:0.12s;">
+              <div class="bg-ink rounded-xl p-4 md:p-5 border border-ink/15 shadow-2xl">
+                <div class="flex items-center justify-between mb-3 px-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-accent/80"></span>
+                  </div>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/45">
+                    ${isPlaceholder ? "System Architecture View" : "Platform Preview"}
+                  </span>
+                </div>
+                <div class="relative aspect-[16/10] w-full rounded-lg overflow-hidden bg-white/5 border border-white/10 flex items-center justify-center p-2">
+                  <img
+                    src="${escapeHtml(project.image)}"
+                    alt="${escapeHtml(project.title)} preview"
+                    class="w-full h-full object-contain rounded"
+                    onerror="this.src='assets/images/projects/placeholder.jpg';"
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-14 pt-8 border-t border-border grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div>
+              <div class="section-label mb-1.5">Client / Org</div>
+              <div class="font-display font-700 text-sm md:text-base text-ink">${escapeHtml(project.client)}</div>
+            </div>
+            <div>
+              <div class="section-label mb-1.5">Role</div>
+              <div class="font-display font-700 text-sm md:text-base text-ink">${escapeHtml(project.role)}</div>
+            </div>
+            <div>
+              <div class="section-label mb-1.5">Timeline</div>
+              <div class="font-display font-700 text-sm md:text-base text-ink">${escapeHtml(project.timeline)}</div>
+            </div>
+            <div>
+              <div class="section-label mb-1.5">Delivery Status</div>
+              <div class="font-display font-700 text-sm md:text-base text-ink">${escapeHtml(project.status)}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-ink text-paper border-y-2 border-accent px-8 md:px-16 py-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+          ${metricsHtml}
+        </div>
+      </section>
+
+      <section class="px-8 md:px-16 py-24 max-w-7xl mx-auto w-full">
+        <div class="flex items-start justify-between mb-12" data-reveal>
+          <div>
+            <div class="section-label mb-3">[ 01 - Overview ]</div>
+            <h2 class="text-4xl md:text-5xl font-display font-800 leading-none">
+              Problem &amp;<br><span class="text-muted">Solution</span>
+            </h2>
+          </div>
+          <div class="big-num hidden md:block">01</div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+          <div class="border-t border-border pt-6" data-reveal>
+            <div class="section-label mb-3">Context &amp; Operational Challenge</div>
+            <p class="font-mono text-sm md:text-[15px] text-muted leading-relaxed">
+              ${escapeHtml(project.overview)}
+            </p>
+          </div>
+          <div class="border-t border-border pt-6" data-reveal>
+            <div class="section-label mb-3">Implemented Solution</div>
+            <p class="font-mono text-sm md:text-[15px] text-ink/85 leading-relaxed">
+              ${escapeHtml(project.solution)}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-ink text-paper px-8 md:px-16 py-24 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-72 h-72 rounded-full bg-accent/5 blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto relative">
+          <div class="flex items-start justify-between mb-14" data-reveal>
+            <div>
+              <div class="section-label text-paper/40 mb-3">[ 02 - Capabilities ]</div>
+              <h2 class="text-4xl md:text-5xl font-display font-800 leading-none">
+                Features &amp;<br><span class="text-accent">Workflows</span>
+              </h2>
+            </div>
+            <div class="big-num big-num-dark hidden md:block">02</div>
+          </div>
+
+          <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+            ${featuresHtml}
+          </div>
+        </div>
+      </section>
+
+      ${walkthroughSectionHtml}
+      ${architectureSectionHtml}
+      ${contributionsSectionHtml}
+    `;
+
+    if (hasGallery) {
+      initGalleryWalkthrough(project, categoryMap);
+    }
+  }
+
+  function initGalleryWalkthrough(project, categoryMap) {
+    const galleryTabs = Array.from(document.querySelectorAll("[data-gallery-tab]"));
+    const galleryCards = Array.from(document.querySelectorAll("[data-gallery-card]"));
+    const summaryEl = document.getElementById("walkthroughSummary");
+    const defaultSummary = `Showing all ${project.gallery.length} annotated screens across ${project.galleryCategories.map((c) => c.label).join(", ")}.`;
+
+    galleryTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const filter = tab.dataset.galleryTab;
+        galleryTabs.forEach((btn) => {
+          const active = btn.dataset.galleryTab === filter;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+
+        galleryCards.forEach((card) => {
+          const show = filter === "all" || card.dataset.galleryCategory === filter;
+          card.classList.toggle("screen-hidden", !show);
+        });
+
+        if (summaryEl) {
+          summaryEl.textContent = filter === "all"
+            ? defaultSummary
+            : `${categoryMap[filter]?.label || filter}: ${categoryMap[filter]?.summary || ""}`;
+        }
+      });
+    });
+
+    const modal = document.createElement("div");
+    modal.id = "screenLightbox";
+    modal.className = "fixed inset-0 z-[100] hidden bg-ink/95 backdrop-blur-md flex items-center justify-center p-4 md:p-8";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.innerHTML = `
+      <div class="relative w-full max-w-6xl bg-ink border border-white/15 rounded-xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+        <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3 min-w-0">
+            <span id="lbCounter" class="font-mono text-xs uppercase tracking-[0.2em] text-accent"></span>
+            <span id="lbCategory" class="section-label text-paper/60"></span>
+            <span id="lbRole" class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-accent text-ink font-medium"></span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="lbPrev" class="border border-white/20 text-paper px-3 py-1.5 rounded-sm font-mono text-xs uppercase tracking-widest hover:border-accent hover:text-accent transition-colors">&larr; Prev</button>
+            <button type="button" id="lbNext" class="border border-white/20 text-paper px-3 py-1.5 rounded-sm font-mono text-xs uppercase tracking-widest hover:border-accent hover:text-accent transition-colors">Next &rarr;</button>
+            <button type="button" id="lbClose" class="bg-white/10 text-paper px-3 py-1.5 rounded-sm font-mono text-xs uppercase tracking-widest hover:bg-accent hover:text-ink transition-colors">Close &times;</button>
+          </div>
+        </div>
+        <div class="flex-1 overflow-y-auto p-5 md:p-6 grid lg:grid-cols-[1.35fr_0.65fr] gap-6 items-start">
+          <div class="bg-white/[0.03] border border-white/10 rounded-lg p-2 flex items-center justify-center">
+            <img id="lbImage" src="" alt="" class="w-full max-h-[65vh] object-contain rounded">
+          </div>
+          <div class="space-y-4">
+            <h3 id="lbTitle" class="text-2xl font-display font-800 text-paper leading-tight"></h3>
+            <p id="lbCaption" class="font-mono text-sm text-paper/70 leading-relaxed"></p>
+            <div id="lbHighlights" class="pt-4 border-t border-white/10 flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    let currentIndex = 0;
+    const lbImage = document.getElementById("lbImage");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbCaption = document.getElementById("lbCaption");
+    const lbCounter = document.getElementById("lbCounter");
+    const lbCategory = document.getElementById("lbCategory");
+    const lbRole = document.getElementById("lbRole");
+    const lbHighlights = document.getElementById("lbHighlights");
+
+    function showSlide(idx) {
+      currentIndex = (idx + project.gallery.length) % project.gallery.length;
+      const shot = project.gallery[currentIndex];
+      const catLabel = categoryMap[shot.category]?.label || shot.category;
+      lbImage.src = shot.image;
+      lbImage.alt = `${shot.title} screenshot`;
+      lbTitle.textContent = shot.title;
+      lbCaption.textContent = shot.caption;
+      lbCounter.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(project.gallery.length).padStart(2, "0")}`;
+      lbCategory.textContent = catLabel;
+      lbRole.textContent = shot.role;
+      lbHighlights.innerHTML = (shot.highlights || [])
+        .map((hl) => `<span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-sm bg-white/5 border border-white/15 text-accent">${escapeHtml(hl)}</span>`)
+        .join("");
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-gallery-open]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        showSlide(Number(btn.dataset.galleryOpen));
+      });
+    });
+
+    document.getElementById("lbPrev").addEventListener("click", () => showSlide(currentIndex - 1));
+    document.getElementById("lbNext").addEventListener("click", () => showSlide(currentIndex + 1));
+    document.getElementById("lbClose").addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (modal.classList.contains("hidden")) return;
+      if (event.key === "Escape") closeModal();
+      if (event.key === "ArrowLeft") showSlide(currentIndex - 1);
+      if (event.key === "ArrowRight") showSlide(currentIndex + 1);
+    });
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const slugParam = params.get("slug");
+  const projects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
+  const root = document.getElementById("projectRoot");
+
+  if (!projects.length) {
+    renderNotFound(root);
+  } else if (!slugParam) {
+    renderProject(root, projects[0], 0, projects);
+  } else {
+    const matchedIndex = projects.findIndex((item) => item.slug === slugParam);
+    if (matchedIndex === -1) {
+      renderNotFound(root);
+    } else {
+      renderProject(root, projects[matchedIndex], matchedIndex, projects);
+    }
+  }
+
+  const cursor = document.getElementById("cursor");
+  const ring = document.getElementById("cursorRing");
+
+  if (cursor && ring && window.matchMedia("(min-width: 768px)").matches) {
+    document.addEventListener("mousemove", (event) => {
+      cursor.style.left = event.clientX + "px";
+      cursor.style.top = event.clientY + "px";
+      setTimeout(() => {
+        ring.style.left = event.clientX + "px";
+        ring.style.top = event.clientY + "px";
+      }, 60);
+    });
+
+    document.addEventListener("mouseover", (event) => {
+      if (event.target.closest("a, button")) {
+        ring.style.transform = "translate(-50%,-50%) scale(1.8)";
+        ring.style.borderColor = "#c8f04c";
+      }
+    });
+
+    document.addEventListener("mouseout", (event) => {
+      if (event.target.closest("a, button")) {
+        ring.style.transform = "translate(-50%,-50%) scale(1)";
+        ring.style.borderColor = "#0d0d0d";
+      }
+    });
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add("visible"), index * 80);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+</script>
+
+</body>
+</html>
